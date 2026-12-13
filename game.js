@@ -2288,10 +2288,11 @@ const UI = {
 
     if (window.MilkdropQR && this.els.qrCanvas) {
       window.MilkdropQR.drawToCanvas(this.els.qrCanvas, url, {
-        size: 240,
+        size: 260,
         quietZone: 4,
-        dark: '#24170E',
+        dark: '#000000',
         light: '#FFFFFF',
+        ecLevel: 'L',
       });
     }
     this.openModal('modal-qr');
