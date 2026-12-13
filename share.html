@@ -782,7 +782,7 @@
             <div class="cell-kicker"><em class="star-cocoa">✦</em> 小乳滴評語</div>
             <div class="quote-stage">
               <div class="quote-bubble-row">
-                <img src="./assets/sprites/player_normal_wave.png" alt="小乳滴" class="quote-mascot" />
+                <img id="card-quote-mascot" src="./assets/sprites/player_normal_wave.png" alt="小乳滴" class="quote-mascot" />
                 <div class="speech-bubble">
                   <p id="card-quote" class="quote-text">「極速黃金傳說！小乳滴跟全牧場牛牛都為你熱烈拍手！」</p>
                   <svg class="speech-tail" viewBox="0 0 18 14" aria-hidden="true">
@@ -1055,11 +1055,17 @@
       const { top, totalCount } = parseItems(itemsRaw);
       const explicitCnt = parseInt(sp.get('cnt') || '', 10);
       const finalTotalItems = Number.isFinite(explicitCnt) && explicitCnt > totalCount ? explicitCnt : totalCount;
+      const skin = (sp.get('skin') || '').trim().toLowerCase() === 'cow' ? 'cow' : 'normal';
+      const quoteMascot = skin === 'cow'
+        ? './assets/sprites/player_cow.png?v=20261213f'
+        : './assets/sprites/player_normal_wave.png';
 
       return {
         nick,
         score,
         dist,
+        skin,
+        quoteMascot,
         rankCode: rankInfo.code,
         rankTitle: rankInfo.title,
         rankEn: rankInfo.en,
@@ -1115,6 +1121,12 @@
       const mascotEl = document.getElementById('card-mascot');
       mascotEl.src = state.art;
       mascotEl.alt = state.rankTitle;
+
+      const quoteMascotEl = document.getElementById('card-quote-mascot');
+      if (quoteMascotEl) {
+        quoteMascotEl.src = state.quoteMascot;
+        quoteMascotEl.alt = state.skin === 'cow' ? '乳牛裝小乳滴' : '小乳滴';
+      }
 
       document.getElementById('card-score').textContent = state.score.toLocaleString();
       document.getElementById('card-dist').textContent = `${state.dist.toLocaleString()}m`;
@@ -1458,7 +1470,7 @@
 
       const [mascotImg, idleDropImg] = await Promise.all([
         loadImageSafe(state.art),
-        loadImageSafe('./assets/sprites/player_normal_wave.png'),
+        loadImageSafe(state.quoteMascot || './assets/sprites/player_normal_wave.png'),
       ]);
 
       if (mascotImg) {

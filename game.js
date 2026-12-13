@@ -204,9 +204,9 @@ const CONFIG = {
     {
       id: 'cow',
       name: '乳牛裝小乳滴',
-      previewPath: './assets/sprites/player_cow.png',
-      sleepPath: './assets/sprites/player_cow.png',
-      avatarPath: './assets/sprites/player_cow.png',
+      previewPath: './assets/sprites/player_cow.png?v=20261213f',
+      sleepPath: './assets/sprites/player_cow.png?v=20261213f',
+      avatarPath: './assets/sprites/player_cow.png?v=20261213f',
       isCowSleep: true,
       idleKey: 'player_cow',
       runKey: 'player_cow_run',
@@ -1180,6 +1180,7 @@ const UI = {
       qrRankTitle: document.getElementById('qr-rank-title'),
       qrMetaLine: document.getElementById('qr-meta-line'),
       qrQuoteText: document.getElementById('qr-quote-text'),
+      qrQuoteMascot: document.getElementById('qr-quote-mascot'),
 
       toastBox: document.getElementById('toast-box'),
     };
@@ -2269,6 +2270,9 @@ const UI = {
     if (totalCount > top4.reduce((sum, [, c]) => sum + c, 0)) {
       params.set('cnt', String(totalCount));
     }
+    if (report.skinId === 'cow') {
+      params.set('skin', 'cow');
+    }
     const sep = base.includes('?') ? '&' : '?';
     return { url: `${base}${sep}${params.toString()}`, quote };
   },
@@ -2278,6 +2282,7 @@ const UI = {
     if (!r) return;
 
     const { url, quote } = this.buildShareCardUrl(r);
+    const ch = getCharacterById(r.skinId);
     this.els.qrPlayerNick.textContent = r.playerName;
     this.els.qrRankBadge.textContent = r.rank.code;
     this.els.qrRankBadge.className = `rank-stamp ${r.rank.stampClass} qr-rank-mini`;
@@ -2285,6 +2290,10 @@ const UI = {
     this.els.qrRankTitle.textContent = r.rank.title;
     this.els.qrMetaLine.textContent = `跑動 ${r.distanceM}m • 收集 ${r.itemsCount} 件美味商品`;
     this.els.qrQuoteText.textContent = quote;
+    if (this.els.qrQuoteMascot && ch) {
+      this.els.qrQuoteMascot.src = ch.avatarPath;
+      this.els.qrQuoteMascot.alt = ch.name;
+    }
 
     if (window.MilkdropQR && this.els.qrCanvas) {
       window.MilkdropQR.drawToCanvas(this.els.qrCanvas, url, {
@@ -2348,12 +2357,12 @@ class MilkdropGameScene extends Phaser.Scene {
     });
     this.load.image('player_normal_idle', './assets/sprites/player_normal_idle.png');
     this.load.image('player_normal_sleep', './assets/sprites/player_normal_sleep.png');
-    this.load.image('player_cow', './assets/sprites/player_cow.png');
-    this.load.image('player_cow_run', './assets/sprites/player_cow_run.png');
+    this.load.image('player_cow', './assets/sprites/player_cow.png?v=20261213f');
+    this.load.image('player_cow_run', './assets/sprites/player_cow_run.png?v=20261213f');
     this.load.image('player_ride_cow', './assets/sprites/player_ride_cow.png');
     this.load.image('player_glide_cheese', './assets/sprites/player_glide_cheese.png');
-    this.load.image('player_cow_ride_cow', './assets/sprites/player_cow_ride_cow.png');
-    this.load.image('player_cow_glide_cheese', './assets/sprites/player_cow_glide_cheese.png');
+    this.load.image('player_cow_ride_cow', './assets/sprites/player_cow_ride_cow.png?v=20261213f');
+    this.load.image('player_cow_glide_cheese', './assets/sprites/player_cow_glide_cheese.png?v=20261213f');
 
     // Obstacles & Powerups
     this.load.image('obstacle_hay', './assets/sprites/obstacle_hay.png');
