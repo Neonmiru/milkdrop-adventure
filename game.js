@@ -2480,6 +2480,27 @@ class MilkdropGameScene extends Phaser.Scene {
     this.updateViewportLayout();
     this.scale.on('resize', () => this.updateViewportLayout());
 
+    // Keep Phaser canvas buffer 1:1 with real mobile viewport (prevents aspect squash on URL-bar/orientation changes)
+    const syncCanvasToShell = () => {
+      const root = document.getElementById('phaser-root');
+      if (!root || !this.scale) return;
+      const rect = root.getBoundingClientRect();
+      const rw = Math.max(320, Math.round(rect.width));
+      const rh = Math.max(320, Math.round(rect.height));
+      if (Math.abs(this.scale.width - rw) > 1 || Math.abs(this.scale.height - rh) > 1) {
+        this.scale.resize(rw, rh);
+      }
+      this.updateViewportLayout();
+    };
+    this._onMobileViewportResize = () => {
+      syncCanvasToShell();
+      setTimeout(syncCanvasToShell, 160);
+    };
+    window.addEventListener('orientationchange', this._onMobileViewportResize, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', this._onMobileViewportResize, { passive: true });
+    }
+
     // Auto-pause when browser tab hides or robot screen sleeps (web-games lifecycle safety)
     this._onVisibilityChange = () => {
       if (document.hidden && this.state === 'playing') {
@@ -3041,14 +3062,17 @@ class MilkdropGameScene extends Phaser.Scene {
   }
 
   /* --------------------------------------------------------------------------
-     響應式無黑邊滿版佈局
+     響應式無黑邊滿版佈局（1024×600 凱比機台與手機直／橫屏皆保持正確比例不壓縮）
      -------------------------------------------------------------------------- */
   updateViewportLayout() {
     const viewW = Math.max(320, this.scale.width);
     const viewH = Math.max(320, this.scale.height);
     const isPortrait = viewH > viewW;
 
-    const zoom = isPortrait ? viewW / 680 : viewH / 720;
+    // Portrait phones get a wider horizontal sightline (~760 world px) so gameplay never feels squished!
+    const zoom = isPortrait
+      ? Math.min(viewW / 760, viewH / 980)
+      : Math.min(viewH / 720, viewW / 900);
     this.baseCameraZoom = zoom;
 
     const cam = this.cameras.main;
@@ -3060,14 +3084,14 @@ class MilkdropGameScene extends Phaser.Scene {
     this.worldW = worldW;
     this.worldH = worldH;
 
-    const bgDisplayH = isPortrait ? Math.min(worldH * 0.62, 760) : worldH;
-    const bgTop = isPortrait ? (worldH - bgDisplayH) * 0.36 : 0;
+    const bgDisplayH = isPortrait ? Math.min(worldH * 0.66, 860) : worldH;
+    const bgTop = isPortrait ? (worldH - bgDisplayH) * 0.44 : 0;
     const bgTileScale = bgDisplayH / 800;
 
     this.bgTop = bgTop;
     this.bgDisplayH = bgDisplayH;
     this.groundY = bgTop + bgDisplayH * 0.94;
-    this.playerX = isPortrait ? worldW * 0.24 : Math.min(260, worldW * 0.20);
+    this.playerX = isPortrait ? worldW * 0.22 : Math.min(260, worldW * 0.20);
     // Grounded pasture position on bottom-left lawn, harmoniously framing the centered bottom dock
     this.titlePlayerX = isPortrait ? worldW * 0.22 : worldW * 0.125;
     this.titleSleepY = this.groundY - 8;

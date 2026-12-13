@@ -86,8 +86,6 @@ html, body {
 
 #phaser-root canvas {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
 }
 
 .hidden {
@@ -2310,38 +2308,184 @@ kbd {
 
 /* ============================================================
    RESPONSIVE BREAKPOINTS (Mobile Portrait & Landscape)
+   Note: 1024x600 Kebbi Kiosk layout above stays 100% untouched!
    ============================================================ */
 @media (max-width: 860px) {
-  .report-body { grid-template-columns: 1fr; padding: 12px; }
-  .report-header { padding: 12px 14px; }
-  .report-footer { padding: 10px 12px; gap: 8px; }
-  .report-action-btn { flex: 1 1 100px; min-width: 0; padding: 9px 10px; font-size: 13.5px; }
+  /* Mobile Game Over Report: natural height + smooth scrollable body (zero squishing!) */
+  .report-shell {
+    width: min(560px, calc(100vw - 16px));
+    height: auto;
+    max-height: calc(100dvh - 16px);
+  }
+  .report-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .report-header-left {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .report-header-right {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .death-reason-banner {
+    flex: 1;
+    font-size: 13px;
+    padding: 5px 12px;
+    line-height: 1.35;
+  }
+  .report-body {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px 14px 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+  }
+  .report-col,
+  .rank-cow-card,
+  .report-tabs-shell,
+  .report-tab-stage {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+  }
+  .report-tab-stage {
+    padding: 12px;
+  }
+  .report-footer {
+    padding: 10px 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .report-action-btn {
+    flex: 1 1 110px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
   .kbd-hint { display: none; }
 }
 
 @media (max-width: 680px) {
+  .ui-overlay {
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
   .title-topbar { gap: 6px; }
-  .title-best-pill { flex: 1 1 auto; min-width: 0; max-width: none; padding: 6px 9px; font-size: 11.5px; gap: 5px; }
+  .title-best-pill {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    min-height: 40px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    gap: 5px;
+  }
   .title-util-group { gap: 5px; flex-shrink: 0; }
+  .icon-pill-btn { min-height: 40px; }
   .icon-pill-btn:not(.sound-status-btn) span { display: none; }
-  .icon-pill-btn:not(.sound-status-btn) { width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 50%; }
-  .sound-status-btn { height: 38px; padding: 0 8px; font-size: 11px; gap: 4px; }
-  .sound-status-btn .ui-icon { width: 20px; height: 20px; }
-  .logo-drop-emblem { width: 34px; height: 40px; top: -12px; left: -20px; }
-  .title-hero { gap: 5px; margin-top: 0; }
+  .icon-pill-btn:not(.sound-status-btn) { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+  .sound-status-btn { height: 40px; padding: 0 9px; font-size: 11px; gap: 4px; }
+  .sound-status-btn .ui-icon { width: 19px; height: 19px; }
+
+  /* Start Screen Logo + Centered Hero Stage on Narrow Phones */
+  .title-hero { gap: 5px; margin-top: 2px; }
+  .brand-capsule { padding: 3px 11px; gap: 5px; }
+  .brand-capsule-logo { height: 16px; }
+  .brand-capsule-text { font-size: 11.5px; }
+  .logo-drop-emblem { width: 30px; height: 36px; top: -10px; left: -18px; }
+  .game-main-title { font-size: clamp(30px, 8.8vw, 44px); -webkit-text-stroke: 2.2px #6B4220; }
+  .game-subtitle { font-size: 11.5px; padding: 4px 13px; }
+  .ribbon-wing { width: 15px; height: 15px; }
+
+  .hero-stage-row { gap: 10px; }
+  .carousel-nav-btn { width: 46px; height: 46px; }
+  .carousel-nav-btn svg { width: 22px; height: 22px; }
+  .hero-mascot-stage { width: clamp(168px, 48vw, 210px); height: clamp(162px, 24vh, 206px); }
+  .hero-mascot-img { max-height: clamp(138px, 20.5vh, 178px); max-width: clamp(142px, 40vw, 184px); }
+  .hero-cheese-podium { width: clamp(152px, 42vw, 192px); height: 34px; }
+  .hero-nameplate-pill { padding: 4px 14px; }
+  .hero-nameplate-text { font-size: 14px; }
+
   .control-dock-row { flex-direction: column; gap: 8px; }
-  .home-nickname-box { width: 100%; max-width: 340px; flex: none; }
-  .btn-primary-hero { padding: 11px 28px; font-size: 19px; width: 100%; max-width: 340px; }
-  .title-quick-hint { font-size: 11px; padding: 4px 12px; }
-  .hud-score-card { padding: 5px 12px; }
-  .hud-pill { font-size: 11.5px; padding: 4px 8px; }
-  .hud-center { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); max-width: 88vw; }
-  .storybook-modal { padding: 16px 14px; }
-  .achievements-grid { grid-template-columns: 1fr; }
-  .rank-cow-art-wrap { width: 86px; height: 86px; }
-  .rank-cow-art { max-width: 76px; max-height: 76px; }
+  .home-nickname-box { width: 100%; max-width: 340px; min-height: 48px; flex: none; padding: 4px 6px; }
+  .home-nickname-input { height: 38px; font-size: 13.5px; }
+  .btn-chip-mini { min-height: 38px; min-width: 52px; font-size: 13px; }
+  .btn-primary-hero { min-height: 50px; padding: 10px 26px; font-size: 19px; width: 100%; max-width: 340px; }
+  .title-quick-hint { font-size: 10.5px; padding: 4px 11px; line-height: 1.35; }
+
+  /* Mobile HUD (prevent top-left score from overlapping top-right buttons) */
+  .hud-left { max-width: calc(100vw - 122px); }
+  .hud-score-card { padding: 5px 10px; gap: 8px; }
+  .hud-score-label { font-size: 10.5px; }
+  .hud-score-value { font-size: 24px; }
+  .hud-items-pill { font-size: 14px; }
+  .hud-pill { font-size: 11px; padding: 4px 9px; gap: 5px; }
+  .hud-right { gap: 6px; }
+  .icon-circle-btn.hud-btn { width: 46px; height: 46px; }
+  .icon-circle-btn.hud-btn .ui-icon { width: 22px; height: 22px; }
+  .hud-center { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); max-width: 92vw; }
+
+  /* Mobile Modals & Game Over Details */
+  .storybook-modal { padding: 16px 14px; max-height: calc(100dvh - 18px); overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  .report-shell { padding: 0; overflow: hidden; }
+  .report-title { font-size: 18px; }
+  .report-brand-tag { font-size: 11.5px; padding: 2px 9px; }
+  .score-hero-number { font-size: 38px; }
+  .rank-stamp { font-size: 20px; min-width: 52px; padding: 5px 11px; }
+  .stat-label { font-size: 11.5px; }
+  .stat-val { font-size: 17px; }
+  .rank-cow-main { gap: 10px; }
+  .rank-cow-art-wrap { width: 78px; height: 78px; }
+  .rank-cow-art { max-width: 68px; max-height: 68px; }
+  .rank-cow-name { font-size: 17.5px; }
+  .rank-cow-desc { font-size: 12.5px; }
+  .rank-tiers-panel { grid-template-columns: 1fr; }
+
+  /* 2x2 Easy-Tap Report Tabs on Narrow Phones */
+  .report-tab-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    padding: 6px;
+  }
+  .report-tab-btn {
+    min-height: 42px;
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+  .loot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .loot-item-btn { min-height: 92px; padding: 8px 4px 6px; }
+  .loot-item-btn img { width: 44px; height: 44px; }
+  .loot-item-name { font-size: 11.5px; }
+  .achievements-grid { grid-template-columns: 1fr; gap: 8px; }
   .story-rec-top { flex-direction: column; align-items: center; text-align: center; }
-  .report-header-right { width: 100%; justify-content: space-between; }
+  .story-rec-cta-row { flex-direction: column; align-items: center; text-align: center; }
+
+  /* Report Footer: Primary Replay CTA full width on top, Home + QR side-by-side underneath */
+  .report-footer #btn-report-replay { flex: 1 0 100%; order: -1; }
+
+  /* QR Modal: Stack vertically & center cleanly on phones */
+  .qr-modal-card { width: min(400px, calc(100vw - 20px)); }
+  .qr-card-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+  .qr-player-row { justify-content: center; }
+  .qr-score-line { justify-content: center; }
+  .qr-quote-bubble { text-align: left; }
+}
+
+@media (max-width: 420px) {
+  .loot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Mobile Landscape (short viewport height <= 520px) */
@@ -2353,15 +2497,20 @@ kbd {
   .logo-drop-emblem { width: 28px; height: 34px; top: -8px; left: -24px; }
   .game-main-title { font-size: 32px; }
   .game-subtitle { padding: 3px 14px; font-size: 11.5px; }
-  .hero-mascot-stage { height: 126px; }
-  .hero-mascot-img { max-height: 110px; }
-  .hero-cheese-podium { width: 150px; height: 28px; }
+  .hero-mascot-stage { height: 120px; }
+  .hero-mascot-img { max-height: 104px; }
+  .hero-cheese-podium { width: 146px; height: 26px; }
   .title-bottom-dock { gap: 4px; margin-bottom: 2px; }
   .home-nickname-box { min-height: 44px; padding: 4px 6px; }
   .home-nickname-input, .btn-chip-mini { height: 34px; min-height: 34px; }
   .btn-primary-hero { min-height: 44px; padding: 6px 24px; font-size: 17px; }
   .title-quick-hint { font-size: 10.5px; padding: 3px 11px; }
   .hud-score-value { font-size: 22px; }
+
+  /* Keep Game Over report scrollable & airy in short mobile landscape too! */
+  .report-shell { height: auto; max-height: calc(100dvh - 12px); }
+  .report-body { overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  .report-col, .rank-cow-card, .report-tabs-shell, .report-tab-stage { flex: none; min-height: auto; overflow: visible; }
 }
 
 /* ============================================================
