@@ -1,0 +1,5 @@
+# Internal agent skills & OS noise
+.agents/
+.DS_Store
+Thumbs.db
+*.log

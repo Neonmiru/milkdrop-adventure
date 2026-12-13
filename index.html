@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>小乳滴大冒險｜四方鮮乳・鮮乳酪故事館</title>
+  <meta name="description" content="四方鮮乳｜鮮乳酪故事館主題橫向跑酷遊戲《小乳滴大冒險》，搶鮮動起來，收集四方濃醇香！" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=20261213a" />
+</head>
+<body class="stage-1">
+  <!-- Full-bleed Game Shell -->
+  <div id="game-shell">
+    <!-- Accessible Screen-Reader Control Guide -->
+    <p id="game-sr-instructions" class="sr-only">
+      小乳滴大冒險橫向跑酷遊戲。輕點螢幕跳躍與二段跳。吃到高達起司變身阿拉滴時，可按住螢幕上下拖曳控制飛行高度。閃避稻草堆與曳引機，避開浮空邪惡菌以免扣分。
+    </p>
+
+    <!-- Phaser 3 Mount Point -->
+    <div
+      id="phaser-root"
+      role="application"
+      aria-label="小乳滴大冒險遊戲畫布：輕點螢幕跳躍收集四方鮮乳商品，閃避障礙與浮空邪惡菌"
+      aria-describedby="game-sr-instructions"
+    ></div>
+
+    <!-- ======================================================
+         0. BRAND LOADING SCREEN (品牌載入進度頁)
+         ====================================================== -->
+    <section id="screen-loader" class="loader-overlay" role="status" aria-live="polite" aria-label="遊戲載入中">
+      <div class="loader-card">
+        <div class="brand-capsule loader-brand">
+          <img src="./assets/ui/brand_logo.png" alt="四方鮮乳" class="brand-capsule-logo" onerror="this.style.display='none'" />
+          <span class="brand-capsule-sep">｜</span>
+          <span class="brand-capsule-text">鮮乳酪故事館</span>
+        </div>
+
+        <div class="loader-mascot-wrap">
+          <img src="./assets/sprites/player_normal_wave.png" alt="小乳滴" class="loader-mascot" />
+        </div>
+
+        <div class="loader-title">小乳滴大冒險</div>
+        <div class="loader-tagline">搶鮮動起來 收集四方濃醇香</div>
+
+        <div class="loader-progress-wrap">
+          <div class="loader-bar-track">
+            <div id="loader-bar-fill" class="loader-bar-fill" style="width: 6%"></div>
+          </div>
+          <div class="loader-meta-row">
+            <span id="loader-status-text">正在準備牧場鮮乳與美味商品...</span>
+            <span id="loader-pct" class="loader-pct">6%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         1. TITLE SCREEN OVERLAY (現場互動首頁・一鍵開始・左右選角)
+         ====================================================== -->
+    <section id="screen-title" class="ui-overlay screen-title hidden" aria-label="遊戲主畫面">
+      <!-- Top Bar: Today's High Score (Left) + Utility & Audio Status (Right) -->
+      <div class="title-topbar">
+        <div id="title-best-banner" class="title-best-pill" aria-live="polite">
+          <img src="./assets/icons/icon_trophy.png" alt="" class="ui-icon-sm" />
+          <span id="title-best-text">今日尚無紀錄・快來搶下首冠！</span>
+        </div>
+
+        <div class="title-util-group">
+          <button type="button" id="btn-open-tips" class="icon-pill-btn" aria-label="冒險小秘訣">
+            <img src="./assets/icons/icon_sparkle.png" alt="" class="ui-icon" />
+            <span>小秘訣</span>
+          </button>
+          <button type="button" id="btn-open-board" class="icon-pill-btn" aria-label="本日高分榜">
+            <img src="./assets/icons/icon_trophy.png" alt="" class="ui-icon" />
+            <span>高分榜</span>
+          </button>
+          <button type="button" id="btn-title-sound" class="icon-pill-btn sound-status-btn js-sound-toggle" aria-label="切換音效">
+            <img src="./assets/icons/icon_sound_off.png" alt="" class="ui-icon js-sound-icon" />
+            <span class="js-sound-label">待機靜音</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Upgraded Game Logo Lockup (Ribbon + Milk-Drop Emblem + Sheen + Q-Bounce) -->
+      <header class="title-hero">
+        <div class="brand-capsule">
+          <img src="./assets/ui/brand_logo.png" alt="四方鮮乳" class="brand-capsule-logo" onerror="this.style.display='none'" />
+          <span class="brand-capsule-sep">｜</span>
+          <span class="brand-capsule-text">鮮乳酪故事館</span>
+        </div>
+
+        <div class="logo-lockup">
+          <div class="logo-drop-emblem" aria-hidden="true">
+            <svg viewBox="0 0 48 56" class="svg-drop-badge">
+              <path d="M24 3 C24 3 6 24 6 36 C6 46 14 53 24 53 C34 53 42 46 42 36 C42 24 24 3 24 3 Z" fill="#FFFDF4" stroke="#5B3C24" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M16 32 C16 25 22 15 24 12 C21 20 20 27 21 34" fill="none" stroke="#FFE07D" stroke-width="4" stroke-linecap="round" />
+              <circle cx="19" cy="36" r="2.6" fill="#5B3C24" />
+              <circle cx="29" cy="36" r="2.6" fill="#5B3C24" />
+              <path d="M21 41 Q24 44 27 41" fill="none" stroke="#E55A4A" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="logo-title-sheen-wrap">
+            <h1 class="game-main-title">小乳滴大冒險</h1>
+            <span class="logo-sheen-sweep" aria-hidden="true"></span>
+          </div>
+          <div class="logo-ribbon">
+            <span class="ribbon-wing ribbon-wing-l" aria-hidden="true"></span>
+            <p class="game-subtitle">搶鮮動起來 收集四方濃醇香</p>
+            <span class="ribbon-wing ribbon-wing-r" aria-hidden="true"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Centered Hero Showcase Stage (Large Protagonist + Cheese Podium + Left/Right Arrows + Nameplate) -->
+      <section id="home-char-carousel" class="hero-stage-zone" aria-label="角色展示舞台，可左右點擊或滑動切換角色">
+        <div class="hero-stage-row">
+          <button type="button" id="btn-char-prev" class="carousel-nav-btn" aria-label="切換上一個角色">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="hero-stage-center" id="home-char-touchzone" role="button" tabindex="0" aria-label="點擊切換角色">
+            <div class="hero-mascot-stage">
+              <!-- Floating Zzz shown automatically after 6s idle -->
+              <div class="stage-zzz-layer" aria-hidden="true">
+                <span class="stage-zzz zzz-1">Z</span>
+                <span class="stage-zzz zzz-2">z</span>
+                <span class="stage-zzz zzz-3">z</span>
+              </div>
+
+              <!-- Protagonist Sprite (Awake Wave / 6s Idle Dozing) -->
+              <img id="home-char-img" src="./assets/sprites/player_normal_wave.png" alt="經典小乳滴" class="hero-mascot-img" />
+
+              <!-- Subtle Elliptical Ground Cheese Podium -->
+              <div class="hero-cheese-podium" aria-hidden="true">
+                <svg viewBox="0 0 220 52" class="cheese-podium-svg">
+                  <defs>
+                    <radialGradient id="podium-ground-shadow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#5C3B1E" stop-opacity="0.28" />
+                      <stop offset="72%" stop-color="#5C3B1E" stop-opacity="0.11" />
+                      <stop offset="100%" stop-color="#5C3B1E" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="podium-cheese-top" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFF7CE" stop-opacity="0.92" />
+                      <stop offset="100%" stop-color="#F6D574" stop-opacity="0.86" />
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="110" cy="36" rx="98" ry="14" fill="url(#podium-ground-shadow)" />
+                  <ellipse cx="110" cy="27" rx="82" ry="15" fill="#E8BA4C" fill-opacity="0.65" />
+                  <ellipse cx="110" cy="23" rx="82" ry="14.5" fill="url(#podium-cheese-top)" stroke="#C68E3E" stroke-opacity="0.55" stroke-width="1.6" />
+                  <!-- Subtle pale cheese holes on the elliptical podium -->
+                  <ellipse cx="66" cy="23" rx="10" ry="3.8" fill="#E5B647" fill-opacity="0.45" />
+                  <ellipse cx="148" cy="20" rx="12" ry="4.2" fill="#E5B647" fill-opacity="0.42" />
+                  <ellipse cx="122" cy="29" rx="7.5" ry="2.8" fill="#E5B647" fill-opacity="0.4" />
+                  <ellipse cx="86" cy="17" rx="5.5" ry="2.2" fill="#FFFDF4" fill-opacity="0.55" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Compact Semi-Transparent Rounded Nameplate -->
+            <div class="hero-nameplate-pill">
+              <span id="home-char-name" class="hero-nameplate-text">經典小乳滴</span>
+              <div id="home-char-dots" class="carousel-dots" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-char-next" class="carousel-nav-btn" aria-label="切換下一個角色">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Unified Bottom Control Dock: Nickname + Random + Primary Start CTA on One Row -->
+      <div class="title-bottom-dock">
+        <div class="control-dock-row">
+          <div class="home-nickname-box">
+            <label for="input-home-name" class="sr-only">冒險家暱稱（可選填，留空使用預設暱稱）</label>
+            <input
+              type="text"
+              id="input-home-name"
+              class="home-nickname-input"
+              maxlength="12"
+              placeholder="輸入暱稱（選填）"
+              autocomplete="nickname"
+            />
+            <button type="button" id="btn-home-random-name" class="btn-chip-mini" title="隨機換一個可愛暱稱" aria-label="隨機換一個暱稱">隨機</button>
+          </div>
+
+          <button type="button" id="btn-start-adventure" class="btn-primary-hero">
+            <span id="cta-device-icon" class="cta-device-icon" aria-hidden="true"></span>
+            <span class="btn-hero-label">開始遊戲</span>
+            <svg class="svg-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="title-device-hint" class="title-quick-hint">
+          輕點螢幕跳躍（空中再點二段跳）｜起司飛行時按住上下拖曳控制高度
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         1.5. 3-2-1-GO COUNTDOWN OVERLAY (開場起跑倒數)
+         ====================================================== -->
+    <div id="screen-countdown" class="countdown-overlay hidden" aria-live="assertive">
+      <div class="countdown-stage-tag" id="countdown-stage-tag">第 1 站｜四方牧場</div>
+      <div id="countdown-num" class="countdown-num">3</div>
+      <div id="countdown-sub" class="countdown-sub">準備搶鮮起跑！</div>
+    </div>
+
+    <!-- ======================================================
+         2. IN-GAME HUD (精簡純觸控遊戲中介面)
+         ====================================================== -->
+    <section id="screen-hud" class="ui-overlay screen-hud hidden" aria-label="遊戲資訊列">
+      <!-- Top Left: Unified Score + Items Capsule & Compact Station/Distance Strip -->
+      <div class="hud-left">
+        <div class="hud-score-card">
+          <div class="hud-score-group">
+            <div class="hud-score-label">商品得分</div>
+            <div id="hud-score" class="hud-score-value">0</div>
+          </div>
+          <span class="hud-card-divider" aria-hidden="true"></span>
+          <div class="hud-items-pill">
+            <img src="./assets/icons/icon_basket.png" alt="" class="ui-icon-sm" />
+            <span id="hud-items-count">0</span>
+            <span class="hud-unit">件</span>
+          </div>
+        </div>
+        <div class="hud-meta-row">
+          <div id="hud-station-pill" class="hud-pill hud-station-pill">
+            <span class="station-dot"></span>
+            <span id="hud-station-text">第 1 站｜四方牧場</span>
+            <span class="hud-metric-sep">•</span>
+            <span id="hud-distance">0m</span>
+            <span class="hud-metric-sep">•</span>
+            <span id="hud-time">0s</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Center: Active Power-Up Timers + Glide Drag Hint -->
+      <div id="hud-powerups" class="hud-center" aria-live="polite"></div>
+
+      <!-- Top Right: Large Touch Pause & Sound Buttons -->
+      <div class="hud-right">
+        <button type="button" id="btn-hud-pause" class="icon-circle-btn hud-btn" aria-label="暫停遊戲">
+          <img src="./assets/icons/icon_pause.png" alt="暫停" class="ui-icon" />
+        </button>
+        <button type="button" id="btn-hud-sound" class="icon-circle-btn hud-btn js-sound-toggle" aria-label="切換音效">
+          <img src="./assets/icons/icon_sound_on.png" alt="音效" class="ui-icon js-sound-icon" />
+        </button>
+      </div>
+
+      <!-- Screen Edge FX Vignette (Hit Flash / Powerup Tension Glow) -->
+      <div id="hud-fx-vignette" class="hud-fx-vignette" aria-hidden="true"></div>
+
+      <!-- Powerup Activation Flash Banner -->
+      <div id="hud-powerup-banner" class="powerup-flash-banner hidden" aria-live="polite">
+        <span id="hud-powerup-banner-text">變身阿拉滴・上下拖曳掃光空中美味！</span>
+      </div>
+
+      <!-- Combo Streak Pill (with live decay timer bar) -->
+      <div id="hud-combo-pill" class="combo-pill hidden" aria-live="polite">
+        <div class="combo-pill-head">
+          <span id="hud-combo-text">Combo ×3!</span>
+          <span id="hud-combo-tier" class="combo-tier-tag">HOT</span>
+        </div>
+        <div class="combo-timer-track" aria-hidden="true">
+          <div id="hud-combo-bar" class="combo-timer-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- First-Time Floating Evil Germ Alert -->
+      <div id="hud-germ-hint" class="germ-first-hint hidden" role="alert">
+        <img src="./assets/sprites/germ_normal.png" alt="" class="germ-hint-icon" />
+        <span>小心浮空邪惡菌！碰到會扣 80 分（不會直接結束）</span>
+      </div>
+
+      <!-- Enhanced Station Transition Banner -->
+      <div id="hud-station-banner" class="station-banner hidden" aria-live="polite">
+        <div class="station-banner-kicker">跨站推進・抵達新場景</div>
+        <div id="station-banner-title" class="station-banner-title">第 2 站｜牛奶加工產線</div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         3. TIPS MODAL (冒險小秘訣)
+         ====================================================== -->
+    <div id="modal-tips" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tips-title">
+      <div class="storybook-modal modal-tips-card">
+        <button type="button" class="modal-close-btn" data-close-modal="modal-tips" aria-label="關閉">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+
+        <div class="modal-header modal-header-inline">
+          <img src="./assets/icons/icon_sparkle.png" alt="" class="modal-title-icon" />
+          <h2 id="tips-title" class="modal-title">冒險小秘訣</h2>
+        </div>
+
+        <div class="tips-controls-box">
+          <div class="tips-subhead">操作方式與計分規則</div>
+          <div class="control-chips-grid">
+            <div class="control-chip">
+              <span class="control-badge">跳躍</span>
+              <span>輕點螢幕即可跳躍，空中再點一下觸發<strong>二段跳</strong>，輕鬆越過牧場障礙！</span>
+            </div>
+            <div class="control-chip">
+              <span class="control-badge control-badge-green">得分</span>
+              <span>收集四方鮮乳商品才加分，連吃商品觸發 <strong>Combo 額外加分</strong>！</span>
+            </div>
+            <div class="control-chip">
+              <span class="control-badge control-badge-cocoa">障礙</span>
+              <span>碰到地面<strong>稻草堆／曳引機</strong>會結束本局；碰到<strong>浮空邪惡菌</strong>會扣 80 分（不變負分）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tips-subhead">三大牧場神奇道具</div>
+        <div class="powerup-tips-list">
+          <div class="powerup-tip-item">
+            <div class="powerup-tip-thumb thumb-magnet">
+              <img src="./assets/sprites/powerup_yogurt.png" alt="優等生磁鐵道具" />
+            </div>
+            <div class="powerup-tip-info">
+              <div class="powerup-tip-name">優等生無加糖優格 <span class="tag-pill tag-blue">磁鐵 5 秒</span></div>
+              <p>啟動鮮乳磁場，自動把周圍漂浮與地面的美味商品通通吸進籃子！</p>
+            </div>
+          </div>
+          <div class="powerup-tip-item">
+            <div class="powerup-tip-thumb thumb-glide">
+              <img src="./assets/sprites/powerup_gouda.png" alt="高達起司滑翔道具" />
+            </div>
+            <div class="powerup-tip-info">
+              <div class="powerup-tip-name">熟成高達起司 <span class="tag-pill tag-amber">變身阿拉滴・上下拖曳飛行</span></div>
+              <p>飛天無敵期間，按住螢幕<strong>上下拖曳</strong>自由控制高度掃光空中波浪商品，安全落地還送保護無敵！</p>
+            </div>
+          </div>
+          <div class="powerup-tip-item">
+            <div class="powerup-tip-thumb thumb-cow">
+              <img src="./assets/sprites/powerup_cow.png" alt="黑白乳牛衝刺道具" />
+            </div>
+            <div class="powerup-tip-info">
+              <div class="powerup-tip-name">活力黑白乳牛 <span class="tag-pill tag-orange">無敵衝刺 6.5 秒・得分 ×2</span></div>
+              <p>騎牛全速衝刺並獲得雙倍分數，邪惡菌與地面障礙通通一撞飛天！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer-center">
+          <button type="button" class="btn-primary-solid" data-close-modal="modal-tips">我知道了！</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         4. LEADERBOARD MODAL (主畫面高分榜彈窗)
+         ====================================================== -->
+    <div id="modal-board" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="board-modal-title">
+      <div class="storybook-modal modal-board-card">
+        <button type="button" class="modal-close-btn" data-close-modal="modal-board" aria-label="關閉">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+
+        <div class="modal-header modal-header-inline">
+          <img src="./assets/icons/icon_trophy.png" alt="" class="modal-title-icon" />
+          <div>
+            <h2 id="board-modal-title" class="modal-title">本日高分榜 Top 5 <span class="local-tag-pill">本機紀錄</span></h2>
+            <div class="modal-subtitle">館內同機今日排行・每日午夜 00:00 自動重置</div>
+          </div>
+        </div>
+
+        <div id="title-leaderboard-list" class="leaderboard-list"></div>
+
+        <div class="modal-footer-center">
+          <button type="button" class="btn-primary-solid" data-close-modal="modal-board">關閉</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         5. PAUSE MODAL (防誤觸二次確認暫停畫面)
+         ====================================================== -->
+    <div id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="storybook-modal modal-pause-card">
+        <div class="modal-header modal-header-center">
+          <img src="./assets/icons/icon_pause.png" alt="" class="modal-title-icon-lg" />
+          <h2 id="pause-title" class="modal-title">冒險暫停中</h2>
+          <p class="modal-subtitle">喝口冰涼四方鮮乳，休息一下再出發！</p>
+        </div>
+
+        <div id="pause-actions-main" class="pause-actions">
+          <button type="button" id="btn-resume-game" class="btn-primary-solid">繼續冒險</button>
+          <button type="button" id="btn-pause-restart" class="btn-secondary">重新開始</button>
+          <button type="button" id="btn-pause-home" class="btn-secondary">回主畫面</button>
+        </div>
+
+        <!-- Secondary confirmation step to avoid accidental restart -->
+        <div id="pause-confirm-box" class="pause-confirm-box hidden" role="alertdialog" aria-label="確認重新開始">
+          <p class="pause-confirm-text">確定要結束本局進度並重新起跑嗎？</p>
+          <div class="pause-confirm-btns">
+            <button type="button" id="btn-pause-restart-cancel" class="btn-secondary">先不要</button>
+            <button type="button" id="btn-pause-restart-confirm" class="btn-danger-solid">確認重來</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         6. GAME OVER REPORT MODAL (1024×600 免捲動分頁結算報告)
+         ====================================================== -->
+    <div id="modal-gameover" class="modal-backdrop modal-backdrop-report hidden" role="dialog" aria-modal="true" aria-labelledby="report-main-title">
+      <div class="storybook-modal report-shell">
+        <!-- Compact Single-Row Report Header -->
+        <header class="report-header">
+          <div class="report-header-left">
+            <span class="report-brand-tag">四方鮮乳 冒險結算</span>
+            <h2 id="report-main-title" class="report-title">冒險小結算</h2>
+            <span id="report-qa-badge" class="qa-badge hidden">預覽</span>
+          </div>
+
+          <div class="report-header-right">
+            <div id="report-death-banner" class="death-reason-banner">
+              <img src="./assets/icons/icon_sparkle.png" alt="" class="ui-icon-sm" />
+              <span id="report-death-reason">哎呀！被牧場曳引機擋住囉！</span>
+            </div>
+            <button type="button" id="btn-report-sound" class="icon-circle-btn js-sound-toggle" aria-label="切換音效">
+              <img src="./assets/icons/icon_sound_on.png" alt="音效" class="ui-icon js-sound-icon" />
+            </button>
+          </div>
+        </header>
+
+        <!-- Zero-Scroll 2-Column Body for 1024×600 Touch Kiosk -->
+        <div class="report-body">
+          <!-- LEFT COLUMN: Always-Visible Core Score + Rank Cow + Progress -->
+          <div class="report-col report-col-left">
+            <!-- Core Score Card -->
+            <div class="report-card score-hero-card">
+              <div class="score-hero-top">
+                <div>
+                  <div class="card-micro-label">本局商品得分（<span id="report-player-name">鮮奶大隊長</span>）</div>
+                  <div class="score-hero-number-row">
+                    <span id="report-score" class="score-hero-number">0</span>
+                    <span class="score-hero-unit">分</span>
+                    <span id="report-new-record" class="new-record-badge hidden">
+                      <img src="./assets/icons/icon_sparkle.png" alt="" class="ui-icon-xs" />
+                      新紀錄！
+                    </span>
+                  </div>
+                </div>
+                <div id="report-rank-stamp" class="rank-stamp rank-c">C</div>
+              </div>
+
+              <div class="stats-trio">
+                <div class="stat-box">
+                  <div class="stat-label">收集商品</div>
+                  <div class="stat-val"><span id="report-items">0</span> <small>件</small></div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-label">存活時間</div>
+                  <div class="stat-val"><span id="report-time">0</span> <small>秒</small></div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-label">跑動距離</div>
+                  <div class="stat-val"><span id="report-distance">0</span> <small>m</small></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rank Cow Showcase + Progress (Inline swap with Tiers panel so zero overflow!) -->
+            <div class="report-card rank-cow-card">
+              <div id="rank-cow-view" class="rank-cow-main">
+                <div class="rank-cow-art-wrap">
+                  <img id="report-rank-img" src="./assets/ranks/rank_c.gif" alt="段位牛牛" class="rank-cow-art" />
+                </div>
+                <div class="rank-cow-info">
+                  <div class="rank-cow-kicker">本局稱號</div>
+                  <div id="report-rank-title" class="rank-cow-name">懶惰牛牛（C）</div>
+                  <p id="report-rank-desc" class="rank-cow-desc">先枕著軟綿綿枕頭暖個身，多收集商品就能越跑越猛喔！</p>
+                </div>
+              </div>
+
+              <!-- Swappable Rank Tiers Table (replaces cow view cleanly without scrolling) -->
+              <div id="rank-tiers-panel" class="rank-tiers-panel hidden"></div>
+
+              <div class="rank-progress-wrap">
+                <div class="rank-progress-head">
+                  <span id="report-next-rank-text" class="rank-progress-label">距離下一段位還差 1,200 分</span>
+                  <button type="button" id="btn-toggle-tiers" class="link-mini-btn">查看門檻</button>
+                </div>
+                <div class="progress-track">
+                  <div id="report-rank-bar" class="progress-fill" style="width: 30%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Clean Tabbed Panel (戰利品 / 牧場推薦 / 成就 / 高分榜) -->
+          <div class="report-col report-col-right">
+            <div class="report-tabs-shell">
+              <div class="report-tab-bar" role="tablist" aria-label="結算詳細資訊分頁">
+                <button type="button" class="report-tab-btn active" role="tab" aria-selected="true" data-report-tab="loot">
+                  <img src="./assets/icons/icon_bag.png" alt="" class="ui-icon-xs" />
+                  <span>戰利品</span>
+                </button>
+                <button type="button" class="report-tab-btn" role="tab" aria-selected="false" data-report-tab="rec">
+                  <img src="./assets/icons/icon_shop.png" alt="" class="ui-icon-xs" />
+                  <span>推薦</span>
+                </button>
+                <button type="button" class="report-tab-btn" role="tab" aria-selected="false" data-report-tab="ach">
+                  <img src="./assets/icons/icon_medal.png" alt="" class="ui-icon-xs" />
+                  <span>成就 <em id="report-ach-summary" class="tab-badge">0/4</em></span>
+                </button>
+                <button type="button" class="report-tab-btn" role="tab" aria-selected="false" data-report-tab="board">
+                  <img src="./assets/icons/icon_trophy.png" alt="" class="ui-icon-xs" />
+                  <span>高分榜</span>
+                </button>
+              </div>
+
+              <div class="report-tab-stage">
+                <!-- TAB 1: Collected Loot -->
+                <div id="tab-panel-loot" class="report-tab-panel active" role="tabpanel">
+                  <div class="tab-panel-head">
+                    <h3>本局精選戰利品</h3>
+                    <span class="head-hint">輕點商品看介紹</span>
+                  </div>
+                  <div id="report-loot-grid" class="loot-grid"></div>
+                </div>
+
+                <!-- TAB 2: Story House Recommendation (Pure In-Venue Guidance, No External Exit Link!) -->
+                <div id="tab-panel-rec" class="report-tab-panel" role="tabpanel">
+                  <div id="report-story-card" class="story-rec-card">
+                    <div class="story-rec-top">
+                      <div class="story-rec-avatar-wrap">
+                        <img id="story-rec-avatar" src="./assets/sprites/player_normal_idle.png" alt="小乳滴推薦" class="story-rec-avatar" />
+                      </div>
+                      <div class="story-rec-copy">
+                        <div class="story-rec-kicker">
+                          <img src="./assets/icons/icon_shop.png" alt="" class="ui-icon-xs" />
+                          <span id="story-rec-tag">小乳滴專屬推薦</span>
+                        </div>
+                        <div id="story-rec-headline" class="story-rec-headline">四方鮮乳人氣必嚐</div>
+                      </div>
+                    </div>
+                    <p id="story-rec-body" class="story-rec-body">想找牧場直送鮮乳、起司脆球跟乳清氣泡飲，館內門市就能品嚐！</p>
+                    <div class="story-rec-cta-row">
+                      <span id="story-rec-promo" class="story-rec-addr">牧場直送鮮乳・天然熟成起司</span>
+                      <span class="story-rec-venue-badge">館內門市就買得到！</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- TAB 3: Achievements (4 Slots) -->
+                <div id="tab-panel-ach" class="report-tab-panel" role="tabpanel">
+                  <div class="tab-panel-head">
+                    <h3>特殊成就徽章</h3>
+                    <span class="head-hint">挑戰全部解鎖！</span>
+                  </div>
+                  <div id="report-achievements-grid" class="achievements-grid"></div>
+                </div>
+
+                <!-- TAB 4: Daily Top 5 Leaderboard -->
+                <div id="tab-panel-board" class="report-tab-panel" role="tabpanel">
+                  <div class="tab-panel-head">
+                    <h3>本日高分榜 Top 5</h3>
+                    <span class="local-tag-pill">本機紀錄</span>
+                  </div>
+                  <div id="report-zero-notice" class="zero-score-notice hidden">
+                    本次得分為 0 分，再玩一局收集商品就能上榜喔！
+                  </div>
+                  <div id="report-leaderboard-list" class="leaderboard-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pinned Touch Report Footer (Unified Visual Hierarchy, Zero Keyboard Hints) -->
+        <footer class="report-footer">
+          <button type="button" id="btn-report-replay" class="btn-primary-solid report-action-btn">
+            <img src="./assets/icons/icon_replay.png" alt="" class="ui-icon-sm" />
+            <span>再玩一次</span>
+          </button>
+          <button type="button" id="btn-report-home" class="btn-secondary report-action-btn">
+            <img src="./assets/icons/icon_home.png" alt="" class="ui-icon-sm" />
+            <span>回主畫面</span>
+          </button>
+          <button type="button" id="btn-report-share" class="btn-outline-subtle report-action-btn">
+            <svg class="ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 14h3v3h-3zM14 18h3v3h-3zM18 18h3v3h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+            <span>掃碼存戰績</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         7. PRODUCT DETAIL POPUP (戰利品商品小卡・無外部跳離連結)
+         ====================================================== -->
+    <div id="modal-product" class="modal-backdrop modal-backdrop-top hidden" role="dialog" aria-modal="true" aria-labelledby="prod-modal-name">
+      <div class="storybook-modal modal-product-card">
+        <button type="button" class="modal-close-btn" data-close-modal="modal-product" aria-label="關閉">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+
+        <div class="prod-modal-hero">
+          <div class="prod-modal-img-wrap">
+            <img id="prod-modal-img" src="" alt="" />
+          </div>
+          <div class="prod-modal-meta">
+            <span id="prod-modal-cat" class="tag-pill tag-amber">鮮乳系列</span>
+            <h3 id="prod-modal-name" class="prod-modal-name">全脂鮮乳</h3>
+            <div id="prod-modal-price" class="prod-modal-price">參考價：大瓶 107 元 / 小瓶 35 元</div>
+          </div>
+        </div>
+
+        <p id="prod-modal-desc" class="prod-modal-desc"></p>
+        <div class="prod-modal-tip-box">
+          <div class="prod-tip-label">小乳滴推薦吃法</div>
+          <p id="prod-modal-tip"></p>
+        </div>
+        <p class="prod-legal-note">※ 實際售價、優惠與成分標示請以門市現場為準。</p>
+
+        <div class="prod-modal-actions">
+          <span class="story-rec-venue-badge">館內門市就買得到！</span>
+          <button type="button" class="btn-primary-solid" data-close-modal="modal-product">返回報告</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================
+         8. QR CODE SCORE CARD MODAL (掃碼存戰績)
+         ====================================================== -->
+    <div id="modal-qr" class="modal-backdrop modal-backdrop-top hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+      <div class="storybook-modal modal-qr-card">
+        <button type="button" class="modal-close-btn" data-close-modal="modal-qr" aria-label="關閉">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+
+        <div class="modal-header modal-header-inline">
+          <img src="./assets/icons/icon_trophy.png" alt="" class="modal-title-icon" />
+          <div>
+            <h2 id="qr-modal-title" class="modal-title">掃碼存戰績</h2>
+            <p class="modal-subtitle">打開手機相機掃描，把專屬戰績卡收藏起來！</p>
+          </div>
+        </div>
+
+        <div class="qr-card-body">
+          <div class="qr-canvas-frame">
+            <canvas id="qr-canvas" width="216" height="216" aria-label="本局戰績 QR Code"></canvas>
+            <div class="qr-scan-tip">手機相機對準即可掃描</div>
+          </div>
+
+          <div class="qr-summary-col">
+            <div class="qr-player-row">
+              <span id="qr-player-nick" class="qr-player-nick">鮮奶大隊長</span>
+              <span id="qr-rank-badge" class="rank-stamp rank-c qr-rank-mini">C</span>
+            </div>
+            <div class="qr-score-line">
+              <strong id="qr-score-val">0</strong> <span>分</span>
+              <span class="qr-sep">•</span>
+              <span id="qr-rank-title">懶惰牛牛</span>
+            </div>
+            <div id="qr-meta-line" class="qr-meta-line">跑動 0m • 收集 0 件美味商品</div>
+            <div class="qr-quote-bubble">
+              <img src="./assets/sprites/player_normal_wave.png" alt="" class="qr-quote-mascot" />
+              <p id="qr-quote-text">牧場暖身完成！多收幾瓶四方鮮乳就能衝出超高分喔！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer-center">
+          <button type="button" class="btn-primary-solid" data-close-modal="modal-qr">完成返回</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="toast-box hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Phaser 3 CDN + Offline QR Encoder -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+  <script src="./qrcode.min.js?v=20261213c"></script>
+  <script src="./game.js?v=20261213c"></script>
+</body>
+</html>

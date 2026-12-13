@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>小乳滴大冒險｜鮮乳起司專屬戰績卡</title>
+  <meta name="description" content="四方鮮乳酪故事館《小乳滴大冒險》9:16 鮮乳起司極簡風專屬戰績卡，下載收藏或分享到 IG 限動！" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --milk-cream: #FCF9F1;
+      --milk-rim: #FFFDF8;
+      --paper-outer: #EFE9DC;
+      --ink: #4A3728;
+      --ink-soft: rgba(74, 55, 40, 0.72);
+      --line: rgba(74, 55, 40, 0.28);
+      --line-strong: rgba(74, 55, 40, 0.42);
+      --accent: #D97736;
+      --font-sans: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Noto Serif TC', 'Noto Sans TC', serif;
+      --font-num: 'Fredoka', 'Noto Sans TC', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--paper-outer);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-stage {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px 30px;
+      gap: 16px;
+    }
+
+    /* ============================================================
+       9:16 MILK & CHEESE MINIMALIST CARD (Max Width 420px)
+       ============================================================ */
+    .zukan-card {
+      position: relative;
+      width: min(420px, 100%);
+      aspect-ratio: 9 / 16;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      filter: drop-shadow(0 16px 34px rgba(74, 55, 40, 0.13));
+    }
+
+    /* Full-bleed Inline SVG: 4-Side Milk-Drip Wavy Frame + Pale Butter Cheese Holes */
+    .card-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 26px 22px;
+      min-height: 0;
+    }
+
+    /* 1. Top Header */
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-strong);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .header-left, .header-right {
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star-accent {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .star-cocoa {
+      color: var(--ink);
+      font-style: normal;
+    }
+
+    /* 2. Hero Floating Area */
+    .hero-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      align-items: center;
+      gap: 6px;
+      padding: 14px 0 10px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .player-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 4px;
+    }
+
+    .player-nick-val {
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .tiny-drops-svg {
+      width: 22px;
+      height: 18px;
+      margin-left: 2px;
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+
+    .rank-title-main {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: clamp(24px, 6.4vw, 29px);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .rank-title-main.is-long {
+      font-size: clamp(22px, 5.8vw, 26px);
+      letter-spacing: 0.03em;
+    }
+
+    .rank-subtitle-en {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    /* Frameless Floating Metallic-Gradient SVG Grade (100% export-safe!) */
+    .grade-svg-wrap {
+      margin-top: 4px;
+      margin-left: -4px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+    }
+
+    .grade-svg {
+      height: 56px;
+      width: 154px;
+      overflow: visible;
+    }
+
+    .hero-art-col {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 162px;
+    }
+
+    .hero-swoosh-svg {
+      position: absolute;
+      width: 162px;
+      height: 112px;
+      bottom: 10px;
+      right: -2px;
+      pointer-events: none;
+    }
+
+    .hero-mascot {
+      position: relative;
+      z-index: 1;
+      max-width: 146px;
+      max-height: 146px;
+      object-fit: contain;
+      transform: rotate(3deg);
+      filter: drop-shadow(0 10px 14px rgba(74, 55, 40, 0.14));
+      user-select: none;
+    }
+
+    .tiny-cheese-badge {
+      position: absolute;
+      top: 0;
+      right: 2px;
+      width: 28px;
+      height: 24px;
+      pointer-events: none;
+    }
+
+    /* 3. Mid 2-Column Hairline Grid (Score Left | Talking Milkdrop Bubble Right) */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .mid-cell {
+      padding: 15px 0 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mid-cell-left {
+      padding-right: 14px;
+      border-right: 1px solid var(--line);
+    }
+
+    .mid-cell-right {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .cell-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .score-hero-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 4px 0 12px;
+    }
+
+    .score-num {
+      font-family: var(--font-num);
+      font-size: clamp(32px, 8.6vw, 40px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-unit {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sub-metrics {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .sub-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .sub-metric-row strong {
+      font-family: var(--font-num);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right Cell: Peeking Milkdrop + Minimalist Pointed Speech Bubble */
+    .quote-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .quote-bubble-row {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding-left: 44px;
+      min-height: 92px;
+    }
+
+    .quote-mascot {
+      position: absolute;
+      left: -4px;
+      bottom: -4px;
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(74, 55, 40, 0.16));
+      user-select: none;
+      z-index: 2;
+    }
+
+    .speech-bubble {
+      position: relative;
+      width: 100%;
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 18px;
+    }
+
+    .speech-tail {
+      position: absolute;
+      left: 10px;
+      bottom: -11px;
+      width: 16px;
+      height: 12px;
+      overflow: visible;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 11.8px;
+      line-height: 1.56;
+      font-weight: 500;
+      color: var(--ink);
+      text-wrap: balance;
+      line-break: strict;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .no-orphan {
+      white-space: nowrap;
+    }
+
+    .quote-sign {
+      text-align: right;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin-top: -10px;
+      padding-right: 2px;
+    }
+
+    /* Airy Middle Breathing Space (replaces removed persona pill cleanly) */
+    .card-breathe {
+      flex: 0.55;
+      min-height: 14px;
+    }
+
+    /* 4. Bottom Favorite Loot Area (Enlarged 18-20% + Crisp 3D Shadow + Contact Shadow!) */
+    .loot-section {
+      padding: 6px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .loot-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+    }
+
+    .loot-heading::before,
+    .loot-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .loot-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+      min-height: 126px;
+    }
+
+    .loot-row.count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 340px; margin: 0 auto; width: 100%; }
+    .loot-row.count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 310px; margin: 0 auto; width: 100%; gap: 16px; }
+    .loot-row.count-1 { grid-template-columns: 1fr; max-width: 180px; margin: 0 auto; width: 100%; }
+
+    .loot-row.count-3 .loot-img-stage { width: 88px; height: 92px; }
+    .loot-row.count-3 .loot-float-img { max-width: 84px; max-height: 86px; }
+    .loot-row.count-3 .loot-contact-shadow { width: 58px; height: 10px; }
+
+    .loot-row.count-2 .loot-img-stage { width: 112px; height: 114px; }
+    .loot-row.count-2 .loot-float-img { max-width: 106px; max-height: 108px; }
+    .loot-row.count-2 .loot-contact-shadow { width: 72px; height: 12px; }
+    .loot-row.count-2 .loot-float-name { font-size: 12.5px; }
+    .loot-row.count-2 .loot-float-qty { font-size: 14px; }
+
+    .loot-row.count-1 .loot-img-stage { width: 124px; height: 124px; }
+    .loot-row.count-1 .loot-float-img { max-width: 118px; max-height: 118px; }
+    .loot-row.count-1 .loot-contact-shadow { width: 80px; height: 13px; }
+    .loot-row.count-1 .loot-float-name { font-size: 13px; }
+    .loot-row.count-1 .loot-float-qty { font-size: 15px; }
+
+    .loot-float-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .loot-img-stage {
+      position: relative;
+      width: 74px;
+      height: 76px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 5px;
+    }
+
+    .loot-contact-shadow {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(74, 55, 40, 0.22) 0%, rgba(74, 55, 40, 0.08) 55%, rgba(74, 55, 40, 0) 100%);
+      pointer-events: none;
+    }
+
+    .loot-float-img {
+      position: relative;
+      z-index: 1;
+      max-width: 72px;
+      max-height: 70px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 8px rgba(74, 55, 40, 0.22)) drop-shadow(0 1px 2px rgba(74, 55, 40, 0.14));
+      user-select: none;
+    }
+
+    .loot-float-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .loot-float-qty {
+      font-family: var(--font-num);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .loot-empty-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      padding: 24px 0;
+    }
+
+    /* 5. Minimal Footer */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-strong);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+
+    /* ============================================================
+       OUTSIDE DOWNLOAD BUTTON
+       ============================================================ */
+    .action-dock {
+      width: min(420px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-download {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: var(--milk-rim);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, background 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn-download:hover {
+      background: #3A2A1E;
+      transform: translateY(-1px);
+    }
+
+    .btn-download:active {
+      transform: translateY(1px);
+    }
+
+    .btn-download:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .action-hint {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .toast-note {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--milk-rim);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast-note.show { opacity: 1; }
+
+    @media (max-width: 390px) {
+      .card-inner { padding: 20px 18px 18px; }
+      .hero-mascot { max-width: 126px; max-height: 126px; }
+      .loot-img-stage { width: 64px; height: 68px; }
+      .loot-float-img { max-width: 62px; max-height: 60px; }
+      .quote-bubble-row { padding-left: 38px; }
+      .quote-mascot { width: 50px; height: 50px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-stage">
+    <!-- 9:16 Fourways Milk & Cheese Minimalist Share Card -->
+    <article id="share-card" class="zukan-card" aria-label="小乳滴大冒險專屬戰績卡">
+      <!-- 1. Full 4-Side Milk-Drip Wavy Frame + Pale Cheese Holes & Corner Cheese Silhouettes (Inline SVG) -->
+      <svg class="card-bg-svg" viewBox="0 0 420 746.67" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <clipPath id="milkWaveClip">
+            <path id="milk-wave-clip-path" d="" />
+          </clipPath>
+          <radialGradient id="topButterGlow" cx="84%" cy="14%" r="48%">
+            <stop offset="0%" stop-color="#F6E5BA" stop-opacity="0.46" />
+            <stop offset="100%" stop-color="#FCF9F1" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Clipped Interior: Cream Base + Pale Butter Cheese Holes + Corner Cheese Slices -->
+        <g clip-path="url(#milkWaveClip)">
+          <rect x="0" y="0" width="420" height="746.67" fill="#FCF9F1" />
+          <rect x="0" y="0" width="420" height="746.67" fill="url(#topButterGlow)" />
+
+          <!-- Subtle Top-Right Cheese Wedge Watermark -->
+          <g fill="#F2E2B6" opacity="0.42">
+            <path d="M270 10 L418 4 L418 118 Q365 110 318 82 Q278 60 270 10 Z" />
+            <circle cx="348" cy="54" r="14" fill="#FCF9F1" opacity="0.58" />
+            <circle cx="388" cy="82" r="9" fill="#FCF9F1" opacity="0.58" />
+          </g>
+
+          <!-- Delicate Varied-Size Pale Butter Cheese Holes -->
+          <circle cx="388" cy="236" r="13" fill="#F2E2B6" opacity="0.50" />
+          <circle cx="364" cy="252" r="5.5" fill="#F2E2B6" opacity="0.48" />
+          <circle cx="28" cy="442" r="20" fill="#F2E2B6" opacity="0.46" />
+          <circle cx="56" cy="472" r="7" fill="#F2E2B6" opacity="0.42" />
+          <circle cx="336" cy="430" r="12" fill="#F2E2B6" opacity="0.44" />
+          <circle cx="360" cy="410" r="5" fill="#F2E2B6" opacity="0.40" />
+          <circle cx="394" cy="686" r="16" fill="#F2E2B6" opacity="0.46" />
+          <circle cx="236" cy="726" r="9" fill="#F2E2B6" opacity="0.42" />
+
+          <!-- Right-Lower Soft Cheese Slice Silhouette -->
+          <g transform="translate(358, 456) rotate(-24)" fill="#F2E2B6" opacity="0.46">
+            <path d="M0 16 L66 0 L72 48 L4 58 Z" />
+            <circle cx="24" cy="24" r="7" fill="#FCF9F1" opacity="0.72" />
+            <circle cx="48" cy="36" r="5" fill="#FCF9F1" opacity="0.72" />
+            <circle cx="52" cy="14" r="4" fill="#FCF9F1" opacity="0.72" />
+          </g>
+
+          <!-- Bottom-Left Soft Cheese Corner Wash -->
+          <g fill="#F2E2B6" opacity="0.42">
+            <path d="M0 640 Q56 648 92 692 Q108 716 122 746 L0 746 Z" />
+            <circle cx="44" cy="700" r="10" fill="#FCF9F1" opacity="0.62" />
+            <circle cx="76" cy="722" r="6" fill="#FCF9F1" opacity="0.62" />
+          </g>
+        </g>
+
+        <!-- Creamy-White Milk-Drip Wavy Outer Rim + Delicate Warm Cocoa Contour -->
+        <path id="milk-wave-stroke-outer" d="" fill="none" stroke="#FFFDF8" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="milk-wave-stroke-line" d="" fill="none" stroke="#DFCBB0" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+      </svg>
+
+      <!-- Card Foreground Content -->
+      <div class="card-inner">
+        <!-- 1. Top Header -->
+        <header class="card-header">
+          <span class="header-left">| 四方鮮乳酪故事館 |</span>
+          <span class="header-right">小乳滴大冒險 <em class="star-cocoa">✦</em></span>
+        </header>
+
+        <!-- 2. Hero Floating Area -->
+        <section class="hero-section">
+          <div class="hero-copy">
+            <div class="player-tag">
+              <span>玩家</span>
+              <em class="star-cocoa">✦</em>
+              <span id="card-nick" class="player-nick-val">阿姆斯特朗旋風泡</span>
+              <!-- Tiny hand-drawn milk drops accent -->
+              <svg class="tiny-drops-svg" viewBox="0 0 28 22" aria-hidden="true">
+                <path d="M9 2 C9 2 3 9 3 13.5 A6 6 0 0 0 15 13.5 C15 9 9 2 9 2 Z" fill="none" stroke="#A68B72" stroke-width="1.3" />
+                <path d="M21 9 C21 9 17.5 13.5 17.5 16 A3.5 3.5 0 0 0 24.5 16 C24.5 13.5 21 9 21 9 Z" fill="none" stroke="#A68B72" stroke-width="1.2" />
+              </svg>
+            </div>
+
+            <h1 id="card-rank-title" class="rank-title-main">極速超級牛牛</h1>
+            <div id="card-rank-en" class="rank-subtitle-en">EXTREME SUPER COW</div>
+
+            <!-- Frameless Floating Metallic-Gradient Glowing SVG Grade (No "RANK" word, No box!) -->
+            <div class="grade-svg-wrap">
+              <svg id="card-grade-svg" class="grade-svg" viewBox="0 0 170 64" aria-label="段位">
+                <defs>
+                  <linearGradient id="gradeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop id="grad-stop-0" offset="0%" stop-color="#FFF7C4" />
+                    <stop id="grad-stop-1" offset="38%" stop-color="#F5C042" />
+                    <stop id="grad-stop-2" offset="74%" stop-color="#D97736" />
+                    <stop id="grad-stop-3" offset="100%" stop-color="#A85217" />
+                  </linearGradient>
+                  <filter id="gradeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#F2B83A" flood-opacity="0.58" />
+                  </filter>
+                </defs>
+                <!-- Soft aura behind floating grade -->
+                <ellipse id="grade-aura-el" cx="44" cy="34" rx="40" ry="18" fill="#F8D264" opacity="0.24" />
+                <!-- Floating metallic gradient grade text -->
+                <text
+                  id="card-grade-text"
+                  x="6"
+                  y="48"
+                  font-family="Fredoka, Noto Sans TC, sans-serif"
+                  font-size="44"
+                  font-weight="700"
+                  letter-spacing="2"
+                  fill="url(#gradeGrad)"
+                  stroke="#A85B1C"
+                  stroke-width="1.4"
+                  paint-order="stroke fill"
+                  filter="url(#gradeGlow)"
+                >SS</text>
+                <!-- Dainty floating 4-point sparkles -->
+                <text id="grade-sp-1" x="78" y="21" font-size="15" fill="#F2B83A">✦</text>
+                <text id="grade-sp-2" x="2" y="57" font-size="11" fill="#E39D34">✦</text>
+                <text id="grade-sp-3" x="92" y="42" font-size="9" fill="#D97736" opacity="0.72">✦</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-art-col">
+            <!-- Dainty corner cheese wedge illustration -->
+            <svg class="tiny-cheese-badge" viewBox="0 0 36 30" aria-hidden="true">
+              <path d="M3 22 L32 16 L24 4 Z" fill="#F7C948" stroke="#B27A2C" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M3 22 L32 16 L32 24 L3 27 Z" fill="#E6A92E" stroke="#B27A2C" stroke-width="1.4" stroke-linejoin="round" />
+              <circle cx="17" cy="17" r="2.2" fill="#D48D1C" />
+              <circle cx="24" cy="13" r="1.5" fill="#D48D1C" />
+            </svg>
+            <!-- Stage-themed swoosh ribbon behind rank mascot -->
+            <svg class="hero-swoosh-svg" viewBox="0 0 180 120" aria-hidden="true">
+              <path id="hero-swoosh-path" d="M22 62 C-4 88, 54 112, 128 82 C166 66, 178 40, 152 24 C166 42, 152 60, 118 72 C58 92, 12 80, 22 62 Z" fill="#F5B82E" opacity="0.78" />
+              <text id="hero-sp-1" x="12" y="108" font-size="13" fill="#D97736">✦</text>
+              <text id="hero-sp-2" x="148" y="96" font-size="10" fill="#F2B83A">✦</text>
+            </svg>
+            <img id="card-mascot" src="./assets/ranks/rank_s.png" alt="稱號牛牛插畫" class="hero-mascot" />
+          </div>
+        </section>
+
+        <!-- 3. Mid 2-Column Hairline Grid -->
+        <section class="mid-grid">
+          <div class="mid-cell mid-cell-left">
+            <div>
+              <div class="cell-kicker"><em class="star-cocoa">✦</em> 本局戰績</div>
+              <div class="score-hero-row">
+                <span id="card-score" class="score-num">5,420</span>
+                <span class="score-unit">分</span>
+              </div>
+            </div>
+            <div class="sub-metrics">
+              <div class="sub-metric-row">
+                <span>跑動距離</span>
+                <strong id="card-dist">1,760m</strong>
+              </div>
+              <div class="sub-metric-row">
+                <span>收集件數</span>
+                <strong id="card-total-items">44 件</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="mid-cell mid-cell-right">
+            <div class="cell-kicker"><em class="star-cocoa">✦</em> 小乳滴評語</div>
+            <div class="quote-stage">
+              <div class="quote-bubble-row">
+                <img src="./assets/sprites/player_normal_wave.png" alt="小乳滴" class="quote-mascot" />
+                <div class="speech-bubble">
+                  <p id="card-quote" class="quote-text">「極速黃金傳說！小乳滴跟全牧場牛牛都為你熱烈拍手！」</p>
+                  <svg class="speech-tail" viewBox="0 0 18 14" aria-hidden="true">
+                    <path d="M2 0 L0 12 L13 0 Z" fill="#FCF9F1" />
+                    <path d="M2 0 L0 12 L13 0" fill="none" stroke="#4A3728" stroke-width="1.2" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+              <div class="quote-sign">— 小乳滴 <em class="star-cocoa">✦</em></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Balanced Airy Whitespace -->
+        <div class="card-breathe" aria-hidden="true"></div>
+
+        <!-- 4. Bottom Favorite Loot Area (Enlarged + 3D Drop Shadow + Elliptical Contact Shadow) -->
+        <section class="loot-section">
+          <div class="loot-heading">本局最愛吃</div>
+          <div id="card-loot-row" class="loot-row"></div>
+        </section>
+
+        <!-- 5. Minimal Footer -->
+        <footer class="card-footer">
+          <span>苗栗竹南・四方鮮乳酪故事館</span>
+          <span id="card-date">2026.12.12</span>
+        </footer>
+      </div>
+    </article>
+
+    <!-- Outside Download Action -->
+    <div class="action-dock">
+      <button type="button" id="btn-download-card" class="btn-download">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>下載專屬戰績卡</span>
+      </button>
+      <div class="action-hint">也可直接截圖分享到 IG 限動 ✦</div>
+    </div>
+  </main>
+
+  <div id="toast-note" class="toast-note" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+
+    /* ------------------------------------------------------------------------
+       共用的四邊牛奶滴波浪外框 SVG Path（viewBox: 420 × 746.67，畫面與匯出 PNG 1:1 同步！）
+       ------------------------------------------------------------------------ */
+    const MILK_WAVE_PATH =
+      'M 22 10 ' +
+      'C 52 5, 84 18, 122 12 ' +
+      'C 160 6, 198 18, 240 11 ' +
+      'C 262 7, 274 11, 278 24 ' +
+      'C 282 36, 294 36, 296 22 ' +
+      'C 298 10, 314 7, 344 13 ' +
+      'C 374 19, 396 8, 408 20 ' +
+      'C 416 28, 413 54, 410 82 ' +
+      'C 406 116, 417 154, 412 192 ' +
+      'C 408 206, 398 208, 400 218 ' +
+      'C 402 228, 414 232, 413 254 ' +
+      'C 411 312, 407 376, 413 442 ' +
+      'C 418 498, 406 544, 412 604 ' +
+      'C 416 650, 412 694, 408 726 ' +
+      'C 406 738, 386 741, 356 735 ' +
+      'C 316 727, 272 742, 224 736 ' +
+      'C 178 730, 134 742, 86 735 ' +
+      'C 50 730, 22 740, 12 728 ' +
+      'C 4 718, 8 672, 11 624 ' +
+      'C 13 598, 22 590, 20 578 ' +
+      'C 18 566, 7 564, 7 540 ' +
+      'C 7 476, 15 416, 9 354 ' +
+      'C 4 294, 15 230, 9 166 ' +
+      'C 4 112, 14 54, 10 26 ' +
+      'C 9 16, 14 11, 22 10 Z';
+
+    const PRODUCTS = {
+      whole_milk:     { name: '全脂鮮乳',     img: './assets/products/prod_whole_milk.png' },
+      lowfat_milk:    { name: '低脂鮮乳',     img: './assets/products/prod_lowfat_milk.png' },
+      choco_milk:     { name: '巧克力牛奶',   img: './assets/products/prod_choco_milk.png' },
+      malt_milk:      { name: '麥芽牛奶',     img: './assets/products/prod_malt_milk.png' },
+      whey_sparkling: { name: '乳清氣泡飲',   img: './assets/products/prod_whey_sparkling.png' },
+      gouda_balls:    { name: '高達起司脆球', img: './assets/products/prod_gouda_balls.png' },
+      mozza_balls:    { name: '莫札起司脆球', img: './assets/products/prod_mozza_balls.png' },
+      milk_crackers:  { name: '鮮乳餅乾',     img: './assets/products/prod_milk_crackers.png' },
+    };
+
+    const NAME_TO_ID = Object.fromEntries(
+      Object.entries(PRODUCTS).map(([id, p]) => [p.name, id])
+    );
+
+    const RANK_META = {
+      C: {
+        code: 'C',
+        title: '懶惰牛牛',
+        en: 'LAZY COW',
+        art: './assets/ranks/rank_c.png',
+        quote: '牧場暖身好開心！再多收幾瓶四方鮮乳就能衝出更高分喔！',
+        grad: ['#FDEBC4', '#E5AD68', '#BC783B', '#8C5222'],
+        stroke: '#8C5222',
+        glow: '#E5AD68',
+        swoosh: '#F6C94E',
+        sparkleAccent: '#D97736',
+        highTier: false,
+      },
+      B: {
+        code: 'B',
+        title: '渦輪牛牛',
+        en: 'TURBO COW',
+        art: './assets/ranks/rank_b.png',
+        quote: '渦輪全開超帥氣！牛奶加工產線的鮮乳美味都被你打包啦！',
+        grad: ['#E3F3CB', '#8DC46B', '#549642', '#336628'],
+        stroke: '#336628',
+        glow: '#8DC46B',
+        swoosh: '#75C165',
+        sparkleAccent: '#48933C',
+        highTier: false,
+      },
+      A: {
+        code: 'A',
+        title: '爆走牛牛',
+        en: 'RUSHING COW',
+        art: './assets/ranks/rank_a.png',
+        quote: '爆走級牧場快腿！連熟成起司谷的雙車與堆疊牧草都難不倒你！',
+        grad: ['#FFE7A8', '#F2A040', '#D97226', '#9C4410'],
+        stroke: '#9C4410',
+        glow: '#F2A040',
+        swoosh: '#EE8A34',
+        sparkleAccent: '#C95E16',
+        highTier: false,
+      },
+      S: {
+        code: 'S',
+        title: '超級牛牛',
+        en: 'SUPER COW',
+        art: './assets/ranks/rank_s.png',
+        quote: '太強啦！你已衝進牛奶樂園，成為全場認證的超級牛牛王者！',
+        grad: ['#FFF7C4', '#F6C548', '#D97736', '#A64F14'],
+        stroke: '#A65918',
+        glow: '#F5C042',
+        swoosh: '#F5B82E',
+        sparkleAccent: '#D97736',
+        highTier: true,
+      },
+      SS: {
+        code: 'SS',
+        title: '極速超級牛牛',
+        en: 'EXTREME SUPER COW',
+        art: './assets/ranks/rank_s.png',
+        quote: '極速黃金傳說！小乳滴跟全牧場牛牛都為你熱烈拍手！',
+        grad: ['#FFF8CC', '#F7C84B', '#DB7A30', '#A54E14'],
+        stroke: '#A85B1C',
+        glow: '#F5BE38',
+        swoosh: '#F5BE38',
+        sparkleAccent: '#D97736',
+        highTier: true,
+      },
+      SSS: {
+        code: 'SSS',
+        title: '神級超級牛牛',
+        en: 'LEGENDARY SUPER COW',
+        art: './assets/ranks/rank_s.png',
+        quote: '神級牧場冠軍誕生！四方濃醇香最高殿堂就是你！',
+        grad: ['#FFFAD4', '#FFD24C', '#E6792E', '#9C3E14'],
+        stroke: '#9E4B14',
+        glow: '#FFCA3A',
+        swoosh: '#FFD046',
+        sparkleAccent: '#D96B27',
+        highTier: true,
+      },
+    };
+
+    /* 無 URL 參數時的預設預覽資料（與定稿圖一致方便即時預覽） */
+    const DEFAULT_DATA = {
+      nick: '阿姆斯特朗旋風泡',
+      score: 5420,
+      dist: 1760,
+      rank: 'SS・極速超級牛牛',
+      quote: '極速黃金傳說！小乳滴跟全牧場牛牛都為你熱烈拍手！',
+      items: 'whey_sparkling:17,whole_milk:12,gouda_balls:9,choco_milk:6',
+    };
+
+    function formatToday() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}.${m}.${day}`;
+    }
+
+    /* 安全跳脫並把中文標點群組（如「喔！」、「！」）包進 nowrap，徹底杜絕孤立標點換行 */
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatQuoteHtml(str) {
+      const safe = escapeHtml(str);
+      return safe.replace(/([^\s！!？?。，、」』）)])([！!？?。，、」』）)]+)/g, '<span class="no-orphan">$1$2</span>');
+    }
+
+    function parseRank(rawRank, scoreNum) {
+      const str = String(rawRank || '').trim();
+      const upper = str.toUpperCase();
+      let code = null;
+      if (/\bSSS\b|^SSS/.test(upper)) code = 'SSS';
+      else if (/\bSS\b|^SS/.test(upper)) code = 'SS';
+      else if (/\bS\b|^S[・\s\-]?/.test(upper)) code = 'S';
+      else if (/\bA\b|^A[・\s\-]?/.test(upper)) code = 'A';
+      else if (/\bB\b|^B[・\s\-]?/.test(upper)) code = 'B';
+      else if (/\bC\b|^C[・\s\-]?/.test(upper)) code = 'C';
+
+      if (!code) {
+        if (scoreNum >= 7000) code = 'SSS';
+        else if (scoreNum >= 5200) code = 'SS';
+        else if (scoreNum >= 3800) code = 'S';
+        else if (scoreNum >= 2400) code = 'A';
+        else if (scoreNum >= 1200) code = 'B';
+        else code = 'C';
+      }
+
+      const meta = RANK_META[code] || RANK_META.C;
+      const parts = str.split(/[・|\-]/).map((s) => s.trim()).filter(Boolean);
+      const customTitle = parts.length >= 2 ? parts[1] : meta.title;
+      return {
+        ...meta,
+        title: customTitle || meta.title,
+      };
+    }
+
+    function parseItems(rawItems) {
+      if (!rawItems) return { top: [], totalCount: 0 };
+      const parsed = [];
+      String(rawItems)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .forEach((token) => {
+          const m = token.match(/^([^:×xX]+)[:×xX](\d+)$/);
+          if (!m) return;
+          const keyRaw = m[1].trim();
+          const qty = parseInt(m[2], 10) || 0;
+          if (qty <= 0) return;
+          const id = PRODUCTS[keyRaw] ? keyRaw : NAME_TO_ID[keyRaw];
+          if (id && PRODUCTS[id]) {
+            parsed.push({ id, name: PRODUCTS[id].name, img: PRODUCTS[id].img, qty });
+          }
+        });
+
+      parsed.sort((a, b) => b.qty - a.qty);
+      const totalCount = parsed.reduce((sum, item) => sum + item.qty, 0);
+      return { top: parsed.slice(0, 4), totalCount };
+    }
+
+    function readCardState() {
+      const sp = new URLSearchParams(window.location.search);
+      const hasAnyParam = ['nick', 'score', 'dist', 'items', 'rank', 'quote'].some((k) => sp.has(k));
+
+      const nick = (sp.get('nick') || (hasAnyParam ? '鮮奶大隊長' : DEFAULT_DATA.nick)).trim().slice(0, 14);
+      const score = Math.max(0, parseInt(sp.get('score') ?? (hasAnyParam ? '0' : String(DEFAULT_DATA.score)), 10) || 0);
+      const dist = Math.max(0, parseInt(sp.get('dist') ?? (hasAnyParam ? '0' : String(DEFAULT_DATA.dist)), 10) || 0);
+      const rankInfo = parseRank(sp.get('rank') ?? (hasAnyParam ? '' : DEFAULT_DATA.rank), score);
+      const quoteRaw = (sp.get('quote') || (hasAnyParam ? rankInfo.quote : DEFAULT_DATA.quote)).trim();
+      const quote = quoteRaw.replace(/^[「『]|[」』]$/g, '');
+      const itemsRaw = sp.has('items') ? sp.get('items') : (hasAnyParam ? '' : DEFAULT_DATA.items);
+      const { top, totalCount } = parseItems(itemsRaw);
+      const explicitCnt = parseInt(sp.get('cnt') || '', 10);
+      const finalTotalItems = Number.isFinite(explicitCnt) && explicitCnt > totalCount ? explicitCnt : totalCount;
+
+      return {
+        nick,
+        score,
+        dist,
+        rankCode: rankInfo.code,
+        rankTitle: rankInfo.title,
+        rankEn: rankInfo.en,
+        rankGrad: rankInfo.grad,
+        rankStroke: rankInfo.stroke,
+        rankGlow: rankInfo.glow,
+        rankSwoosh: rankInfo.swoosh,
+        rankSparkleAccent: rankInfo.sparkleAccent,
+        highTier: rankInfo.highTier,
+        art: rankInfo.art,
+        quote,
+        topItems: top,
+        totalItems: finalTotalItems,
+        dateStr: formatToday(),
+      };
+    }
+
+    function renderDomCard(state) {
+      // Apply shared 4-side milk-drip wave path to Inline SVG
+      document.getElementById('milk-wave-clip-path').setAttribute('d', MILK_WAVE_PATH);
+      document.getElementById('milk-wave-stroke-outer').setAttribute('d', MILK_WAVE_PATH);
+      document.getElementById('milk-wave-stroke-line').setAttribute('d', MILK_WAVE_PATH);
+
+      document.getElementById('card-nick').textContent = state.nick;
+
+      const titleEl = document.getElementById('card-rank-title');
+      titleEl.textContent = state.rankTitle;
+      titleEl.classList.toggle('is-long', state.rankTitle.length >= 6);
+      document.getElementById('card-rank-en').textContent = state.rankEn;
+
+      // Update Inline SVG metallic gradient floating grade
+      document.getElementById('grad-stop-0').setAttribute('stop-color', state.rankGrad[0]);
+      document.getElementById('grad-stop-1').setAttribute('stop-color', state.rankGrad[1]);
+      document.getElementById('grad-stop-2').setAttribute('stop-color', state.rankGrad[2]);
+      document.getElementById('grad-stop-3').setAttribute('stop-color', state.rankGrad[3]);
+      const gradeTextEl = document.getElementById('card-grade-text');
+      gradeTextEl.textContent = state.rankCode;
+      gradeTextEl.setAttribute('stroke', state.rankStroke);
+      const spX = state.rankCode.length >= 3 ? 102 : state.rankCode.length === 2 ? 76 : 48;
+      document.getElementById('grade-sp-1').setAttribute('x', String(spX));
+      document.getElementById('grade-sp-3').setAttribute('x', String(spX + 14));
+      document.getElementById('grade-sp-1').setAttribute('fill', state.rankGlow);
+      document.getElementById('grade-sp-3').setAttribute('opacity', state.highTier ? '0.8' : '0.45');
+      const auraEl = document.getElementById('grade-aura-el');
+      if (auraEl) auraEl.setAttribute('fill', state.rankGlow);
+      const swooshEl = document.getElementById('hero-swoosh-path');
+      if (swooshEl) swooshEl.setAttribute('fill', state.rankSwoosh || '#F5B82E');
+      const heroSp1 = document.getElementById('hero-sp-1');
+      if (heroSp1) heroSp1.setAttribute('fill', state.rankSparkleAccent || '#D97736');
+      const heroSp2 = document.getElementById('hero-sp-2');
+      if (heroSp2) heroSp2.setAttribute('fill', state.rankGlow || '#F2B83A');
+
+      const mascotEl = document.getElementById('card-mascot');
+      mascotEl.src = state.art;
+      mascotEl.alt = state.rankTitle;
+
+      document.getElementById('card-score').textContent = state.score.toLocaleString();
+      document.getElementById('card-dist').textContent = `${state.dist.toLocaleString()}m`;
+      document.getElementById('card-total-items').textContent = `${state.totalItems} 件`;
+      document.getElementById('card-quote').innerHTML = formatQuoteHtml(`「${state.quote}」`);
+      document.getElementById('card-date').textContent = state.dateStr;
+
+      const lootRow = document.getElementById('card-loot-row');
+      lootRow.className = 'loot-row';
+      if (state.topItems.length === 0) {
+        lootRow.innerHTML = '<div class="loot-empty-note">這局先暖身看風景，下局把牧場美味通通收進來！</div>';
+        return;
+      }
+      if (state.topItems.length <= 3) {
+        lootRow.classList.add(`count-${state.topItems.length}`);
+      }
+      lootRow.innerHTML = state.topItems
+        .map(
+          (item) => `
+            <div class="loot-float-item">
+              <div class="loot-img-stage">
+                <span class="loot-contact-shadow" aria-hidden="true"></span>
+                <img src="${item.img}" alt="${item.name}" class="loot-float-img" />
+              </div>
+              <span class="loot-float-name">${item.name}</span>
+              <span class="loot-float-qty">×${item.qty}</span>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       1:1 像素級一致高解析 1080×1920（9:16 IG 限動原尺寸）PNG 匯出器
+       完整繪製：四邊牛奶波浪外框、起司孔洞底紋、發光金屬漸層段位字、說話小乳滴與對話框、立體陰影商品列
+       ------------------------------------------------------------------------ */
+    function loadImageSafe(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    /* 中文智慧斷行：禁止「！」、「。」、「」」單獨落在新行首，並優先在句末標點處平衡換行 */
+    function wrapChineseSmart(ctx, text, maxWidth, maxLines) {
+      const noLineStart = new Set(['！', '!', '？', '?', '。', '，', '、', '」', '』', '）', ')']);
+      const naturalBreaks = new Set(['！', '!', '？', '?', '。']);
+
+      const runGreedy = (str, widthCap) => {
+        const chars = Array.from(String(str || ''));
+        const out = [];
+        let line = '';
+        for (let i = 0; i < chars.length; i++) {
+          const ch = chars[i];
+          const test = line + ch;
+          if (ctx.measureText(test).width > widthCap && line.length > 0) {
+            if (noLineStart.has(ch)) {
+              // Keep trailing punctuation attached to its preceding non-punctuation char
+              let cut = line.length - 1;
+              while (cut > 0 && noLineStart.has(line[cut])) cut--;
+              if (cut > 0) {
+                out.push(line.slice(0, cut));
+                line = line.slice(cut) + ch;
+              } else {
+                line = test;
+              }
+            } else {
+              out.push(line);
+              line = ch;
+            }
+          } else {
+            line = test;
+          }
+        }
+        if (line) out.push(line);
+        return out;
+      };
+
+      const full = String(text || '');
+      let lines = runGreedy(full, maxWidth);
+
+      // Prefer a natural break right after first sentence punctuation (e.g. 「極速黃金傳說！\n...」)
+      // when it keeps the same or fewer line count and fits within maxLines
+      for (let i = 3; i < full.length - 2; i++) {
+        if (naturalBreaks.has(full[i]) && !noLineStart.has(full[i + 1])) {
+          const head = full.slice(0, i + 1);
+          const rest = full.slice(i + 1);
+          if (ctx.measureText(head).width <= maxWidth && ctx.measureText(head).width >= maxWidth * 0.62) {
+            const restLines = runGreedy(rest, maxWidth);
+            const candidate = [head, ...restLines];
+            if (candidate.length <= Math.max(lines.length, maxLines || candidate.length) && (!maxLines || candidate.length <= maxLines)) {
+              lines = candidate;
+            }
+          }
+          break;
+        }
+      }
+
+      return maxLines ? lines.slice(0, maxLines) : lines;
+    }
+
+    async function exportHighResCardPng(state) {
+      const W = 1080;
+      const H = 1920;
+      const S = W / 420; // exact 2.571428x scale from the 420x746.67 SVG coordinate system!
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const INK = '#4A3728';
+      const INK_SOFT = 'rgba(74, 55, 40, 0.72)';
+      const LINE = 'rgba(74, 55, 40, 0.28)';
+      const LINE_STRONG = 'rgba(74, 55, 40, 0.42)';
+      const ACCENT = '#D97736';
+
+      // Transparent outer margin tinted with soft warm ivory so IG Story corners look clean
+      ctx.fillStyle = '#F5F0E4';
+      ctx.fillRect(0, 0, W, H);
+
+      const wavePath = new Path2D(MILK_WAVE_PATH);
+
+      // 1. Clipped Interior: Cream Base + Pale Butter Cheese Holes + Corner Cheese Silhouettes
+      ctx.save();
+      ctx.scale(S, S);
+      ctx.clip(wavePath);
+
+      ctx.fillStyle = '#FCF9F1';
+      ctx.fillRect(0, 0, 420, 747);
+
+      const topGlow = ctx.createRadialGradient(352, 104, 12, 352, 104, 210);
+      topGlow.addColorStop(0, 'rgba(246, 229, 186, 0.48)');
+      topGlow.addColorStop(1, 'rgba(252, 249, 241, 0)');
+      ctx.fillStyle = topGlow;
+      ctx.fillRect(0, 0, 420, 747);
+
+      // Top-right pale cheese wedge watermark
+      ctx.save();
+      ctx.fillStyle = 'rgba(242, 226, 182, 0.44)';
+      ctx.beginPath();
+      ctx.moveTo(270, 10); ctx.lineTo(418, 4); ctx.lineTo(418, 118);
+      ctx.quadraticCurveTo(365, 110, 318, 82);
+      ctx.quadraticCurveTo(278, 60, 270, 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(252, 249, 241, 0.58)';
+      ctx.beginPath(); ctx.arc(348, 54, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(388, 82, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Varied pale butter cheese holes
+      const holes = [
+        [388, 236, 13, 0.50], [364, 252, 5.5, 0.48],
+        [28, 442, 20, 0.46],  [56, 472, 7, 0.42],
+        [336, 430, 12, 0.44], [360, 410, 5, 0.40],
+        [394, 686, 16, 0.46], [236, 726, 9, 0.42],
+      ];
+      holes.forEach(([hx, hy, hr, op]) => {
+        ctx.fillStyle = `rgba(242, 226, 182, ${op})`;
+        ctx.beginPath();
+        ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Right-lower cheese slice silhouette
+      ctx.save();
+      ctx.translate(358, 456);
+      ctx.rotate((-24 * Math.PI) / 180);
+      ctx.fillStyle = 'rgba(242, 226, 182, 0.46)';
+      ctx.beginPath();
+      ctx.moveTo(0, 16); ctx.lineTo(66, 0); ctx.lineTo(72, 48); ctx.lineTo(4, 58); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(252, 249, 241, 0.72)';
+      ctx.beginPath(); ctx.arc(24, 24, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(48, 36, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(52, 14, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Bottom-left soft cheese wash
+      ctx.save();
+      ctx.fillStyle = 'rgba(242, 226, 182, 0.42)';
+      ctx.beginPath();
+      ctx.moveTo(0, 640);
+      ctx.quadraticCurveTo(56, 648, 92, 692);
+      ctx.quadraticCurveTo(108, 716, 122, 746);
+      ctx.lineTo(0, 746); ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(252, 249, 241, 0.62)';
+      ctx.beginPath(); ctx.arc(44, 700, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(76, 722, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.restore(); // end clip
+
+      // 2. Four-Side Creamy-White Milk-Drip Wavy Border + Warm Cocoa Contour
+      ctx.save();
+      ctx.scale(S, S);
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#FFFDF8';
+      ctx.lineWidth = 11;
+      ctx.stroke(wavePath);
+      ctx.strokeStyle = '#DFCBB0';
+      ctx.lineWidth = 2.2;
+      ctx.stroke(wavePath);
+      ctx.restore();
+
+      const padX = 72;
+      const innerW = W - padX * 2;
+
+      // 3. Top Header
+      ctx.fillStyle = INK;
+      ctx.font = '700 31px "Noto Sans TC", sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.fillText('| 四方鮮乳酪故事館 |', padX, 92);
+      ctx.textAlign = 'right';
+      ctx.fillText('小乳滴大冒險 ✦', W - padX, 92);
+
+      ctx.strokeStyle = LINE_STRONG;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, 134);
+      ctx.lineTo(W - padX, 134);
+      ctx.stroke();
+
+      // 4. Hero Section
+      ctx.textAlign = 'left';
+      ctx.fillStyle = INK_SOFT;
+      ctx.font = '700 32px "Noto Sans TC", sans-serif';
+      const nickLine = `玩家 ✦ ${state.nick}`;
+      ctx.fillText(nickLine, padX, 240);
+
+      // Two tiny outline milk drops beside nick (matching DOM 1:1)
+      const dropX = padX + ctx.measureText(nickLine).width + 20;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(166, 139, 114, 0.62)';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(dropX + 12, 206);
+      ctx.bezierCurveTo(dropX + 12, 206, dropX, 222, dropX, 232);
+      ctx.arc(dropX + 12, 232, 12, Math.PI, 0, true);
+      ctx.bezierCurveTo(dropX + 24, 222, dropX + 12, 206, dropX + 12, 206);
+      ctx.stroke();
+
+      const drop2X = dropX + 30;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(drop2X + 8, 220);
+      ctx.bezierCurveTo(drop2X + 8, 220, drop2X, 231, drop2X, 238);
+      ctx.arc(drop2X + 8, 238, 8, Math.PI, 0, true);
+      ctx.bezierCurveTo(drop2X + 16, 231, drop2X + 8, 220, drop2X + 8, 220);
+      ctx.stroke();
+      ctx.restore();
+
+      // Chinese Rank Title
+      ctx.fillStyle = INK;
+      const titleSize = state.rankTitle.length >= 6 ? 68 : 78;
+      ctx.font = `900 ${titleSize}px "Noto Sans TC", sans-serif`;
+      ctx.fillText(state.rankTitle, padX, 342);
+
+      // Wide-tracked English Subtitle
+      ctx.fillStyle = INK_SOFT;
+      ctx.font = '700 26px "Noto Sans TC", sans-serif';
+      const enText = state.rankEn.split('').join(' ');
+      ctx.fillText(enText, padX, 404);
+
+      // Frameless Floating Metallic-Gradient Glowing Grade (matches Inline SVG 1:1!)
+      const gX = padX;
+      const gY = 516;
+      const aura = ctx.createRadialGradient(gX + 86, gY - 26, 8, gX + 86, gY - 26, 98);
+      aura.addColorStop(0, 'rgba(248, 210, 100, 0.34)');
+      aura.addColorStop(1, 'rgba(248, 210, 100, 0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(gX - 20, gY - 120, 260, 160);
+
+      const gGrad = ctx.createLinearGradient(0, gY - 92, 0, gY + 12);
+      gGrad.addColorStop(0, state.rankGrad[0]);
+      gGrad.addColorStop(0.38, state.rankGrad[1]);
+      gGrad.addColorStop(0.74, state.rankGrad[2]);
+      gGrad.addColorStop(1, state.rankGrad[3]);
+
+      ctx.save();
+      ctx.font = '700 112px "Fredoka", "Noto Sans TC", sans-serif';
+      ctx.textBaseline = 'alphabetic';
+      ctx.shadowColor = state.rankGlow;
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 5;
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = state.rankStroke;
+      ctx.strokeText(state.rankCode, gX, gY);
+      ctx.fillStyle = gGrad;
+      ctx.fillText(state.rankCode, gX, gY);
+      ctx.restore();
+
+      const gradeW = (() => {
+        ctx.font = '700 112px "Fredoka", "Noto Sans TC", sans-serif';
+        return ctx.measureText(state.rankCode).width;
+      })();
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = state.rankGlow;
+      ctx.font = '700 36px sans-serif';
+      ctx.fillText('✦', gX + gradeW + 10, gY - 68);
+      ctx.font = '700 24px sans-serif';
+      ctx.fillText('✦', gX - 10, gY + 14);
+      ctx.fillStyle = ACCENT;
+      ctx.font = '700 20px sans-serif';
+      ctx.fillText('✦', gX + gradeW + 34, gY - 22);
+
+      // Right Hero: Stage-Themed Swoosh + Tiny Cheese + Floating Rank Cow
+      ctx.save();
+      ctx.translate(W - padX - 420, 290);
+      ctx.scale(2.35, 2.35);
+      ctx.fillStyle = state.rankSwoosh || '#F5B82E';
+      ctx.globalAlpha = 0.78;
+      ctx.beginPath();
+      ctx.moveTo(22, 62);
+      ctx.bezierCurveTo(-4, 88, 54, 112, 128, 82);
+      ctx.bezierCurveTo(166, 66, 178, 40, 152, 24);
+      ctx.bezierCurveTo(166, 42, 152, 60, 118, 72);
+      ctx.bezierCurveTo(58, 92, 12, 80, 22, 62);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Tiny corner cheese wedge near top right of hero
+      ctx.save();
+      ctx.translate(W - padX - 68, 194);
+      ctx.scale(2.0, 2.0);
+      ctx.fillStyle = '#F7C948';
+      ctx.strokeStyle = '#B27A2C';
+      ctx.lineWidth = 1.4;
+      ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(3, 22); ctx.lineTo(32, 16); ctx.lineTo(24, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#E6A92E';
+      ctx.beginPath(); ctx.moveTo(3, 22); ctx.lineTo(32, 16); ctx.lineTo(32, 24); ctx.lineTo(3, 27); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+
+      const [mascotImg, idleDropImg] = await Promise.all([
+        loadImageSafe(state.art),
+        loadImageSafe('./assets/sprites/player_normal_wave.png'),
+      ]);
+
+      if (mascotImg) {
+        const maxM = 365;
+        const sc = Math.min(maxM / mascotImg.width, maxM / mascotImg.height);
+        const dw = mascotImg.width * sc;
+        const dh = mascotImg.height * sc;
+        ctx.save();
+        ctx.translate(W - padX - 196, 376);
+        ctx.rotate((3 * Math.PI) / 180);
+        ctx.shadowColor = 'rgba(74, 55, 40, 0.14)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 18;
+        ctx.drawImage(mascotImg, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+      }
+      ctx.fillStyle = state.rankSparkleAccent || ACCENT;
+      ctx.font = '700 30px sans-serif';
+      ctx.fillText('✦', W - padX - 388, 540);
+      ctx.fillStyle = state.rankGlow || '#F2B83A';
+      ctx.font = '700 24px sans-serif';
+      ctx.fillText('✦', W - padX - 88, 514);
+
+      // 5. Mid 2-Column Hairline Grid
+      const gridTop = 626;
+      const gridBottom = 1044;
+      const midX = padX + innerW * 0.47;
+
+      ctx.strokeStyle = LINE_STRONG;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, gridTop); ctx.lineTo(W - padX, gridTop);
+      ctx.moveTo(padX, gridBottom); ctx.lineTo(W - padX, gridBottom);
+      ctx.stroke();
+
+      ctx.strokeStyle = LINE;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(midX, gridTop); ctx.lineTo(midX, gridBottom);
+      ctx.stroke();
+
+      // Left cell: Score & metrics
+      ctx.textAlign = 'left';
+      ctx.fillStyle = INK_SOFT;
+      ctx.font = '700 29px "Noto Sans TC", sans-serif';
+      ctx.fillText('✦ 本局戰績', padX, gridTop + 56);
+
+      ctx.fillStyle = ACCENT;
+      ctx.font = '700 104px "Fredoka", "Noto Sans TC", sans-serif';
+      const scoreStr = state.score.toLocaleString();
+      ctx.fillText(scoreStr, padX, gridTop + 174);
+      const scoreW = ctx.measureText(scoreStr).width;
+      ctx.fillStyle = INK;
+      ctx.font = '700 34px "Noto Sans TC", sans-serif';
+      ctx.fillText('分', padX + scoreW + 10, gridTop + 188);
+
+      ctx.strokeStyle = LINE;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padX, gridTop + 260);
+      ctx.lineTo(midX - 34, gridTop + 260);
+      ctx.stroke();
+
+      ctx.font = '500 30px "Noto Sans TC", sans-serif';
+      ctx.fillStyle = INK_SOFT;
+      ctx.fillText('跑動距離', padX, gridTop + 314);
+      ctx.fillText('收集件數', padX, gridTop + 368);
+
+      ctx.textAlign = 'right';
+      ctx.font = '700 34px "Fredoka", "Noto Sans TC", sans-serif';
+      ctx.fillStyle = INK;
+      ctx.fillText(`${state.dist.toLocaleString()}m`, midX - 36, gridTop + 314);
+      ctx.fillText(`${state.totalItems} 件`, midX - 36, gridTop + 368);
+
+      // Right cell: Talking Milkdrop + Speech Bubble + "— 小乳滴 ✦"
+      const rightStart = midX + 34;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = INK_SOFT;
+      ctx.font = '700 29px "Noto Sans TC", sans-serif';
+      ctx.fillText('✦ 小乳滴評語', rightStart, gridTop + 56);
+
+      // Speech bubble box
+      const bubX = rightStart + 114;
+      const bubY = gridTop + 104;
+      const bubW = W - padX - bubX;
+      const bubH = 198;
+      const r = 28;
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 253, 248, 0.94)';
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(bubX + r, bubY);
+      ctx.arcTo(bubX + bubW, bubY, bubX + bubW, bubY + bubH, r);
+      ctx.arcTo(bubX + bubW, bubY + bubH, bubX, bubY + bubH, r);
+      // Pointed speech tail pointing down-left to Milkdrop
+      ctx.lineTo(bubX + 58, bubY + bubH);
+      ctx.lineTo(bubX + 24, bubY + bubH + 28);
+      ctx.lineTo(bubX + 30, bubY + bubH);
+      ctx.arcTo(bubX, bubY + bubH, bubX, bubY, r);
+      ctx.arcTo(bubX, bubY, bubX + bubW, bubY, r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Quote text inside bubble (smart punctuation widow prevention!)
+      ctx.fillStyle = INK;
+      ctx.font = '500 30px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left';
+      const qLines = wrapChineseSmart(ctx, `「${state.quote}」`, bubW - 52, 4);
+      const totalTextH = qLines.length * 44;
+      const textStartY = bubY + (bubH - totalTextH) / 2 + 22;
+      qLines.forEach((ln, idx) => {
+        ctx.fillText(ln, bubX + 26, textStartY + idx * 44);
+      });
+
+      // Peeking Milkdrop at bottom-left of right cell
+      if (idleDropImg) {
+        const mh = 154;
+        const mw = (idleDropImg.width / idleDropImg.height) * mh;
+        ctx.save();
+        ctx.shadowColor = 'rgba(74, 55, 40, 0.16)';
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 8;
+        ctx.drawImage(idleDropImg, rightStart - 6, gridBottom - mh - 24, mw, mh);
+        ctx.restore();
+      }
+
+      // Signature "— 小乳滴 ✦"
+      ctx.textAlign = 'right';
+      ctx.fillStyle = INK_SOFT;
+      ctx.font = '700 28px "Noto Sans TC", sans-serif';
+      ctx.fillText('— 小乳滴 ✦', W - padX - 4, gridBottom - 44);
+
+      // 6. Bottom Favorite Loot Area (Adaptive Enlarged Sizing for 1~4 items + Contact Shadow + 3D Drop Shadow)
+      const lootTitleY = itemsCountTitleY(state.topItems.length);
+      function itemsCountTitleY(n) {
+        return n <= 2 ? 1296 : n === 3 ? 1330 : 1356;
+      }
+      ctx.fillStyle = INK;
+      ctx.font = '700 31px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('本局最愛吃', W / 2, lootTitleY);
+
+      ctx.strokeStyle = LINE_STRONG;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padX, lootTitleY); ctx.lineTo(W / 2 - 116, lootTitleY);
+      ctx.moveTo(W / 2 + 116, lootTitleY); ctx.lineTo(W - padX, lootTitleY);
+      ctx.stroke();
+
+      const items = state.topItems;
+      if (items.length === 0) {
+        ctx.fillStyle = INK_SOFT;
+        ctx.font = '500 32px "Noto Sans TC", sans-serif';
+        ctx.fillText('這局先暖身看風景，下局把牧場美味通通收進來！', W / 2, 1560);
+      } else {
+        const imgs = await Promise.all(items.map((it) => loadImageSafe(it.img)));
+        const count = items.length;
+        const spanW = count === 2 ? Math.min(innerW, 780) : count === 1 ? 420 : innerW;
+        const startX = (W - spanW) / 2;
+        const colW = spanW / count;
+        const maxP = count === 1 ? 290 : count === 2 ? 268 : count === 3 ? 220 : 186;
+        const shadowRad = count <= 2 ? 84 : count === 3 ? 72 : 64;
+        const nameFont = count <= 2 ? '700 33px "Noto Sans TC", sans-serif' : '700 30px "Noto Sans TC", sans-serif';
+        const qtyFont = count <= 2 ? '700 37px "Fredoka", "Noto Sans TC", sans-serif' : '700 34px "Fredoka", "Noto Sans TC", sans-serif';
+
+        items.forEach((it, idx) => {
+          const cx = startX + colW * (idx + 0.5);
+          const baseBottomY = 1608;
+
+          // Subtle elliptical ground contact shadow
+          ctx.save();
+          const shGrad = ctx.createRadialGradient(cx, baseBottomY, 4, cx, baseBottomY, shadowRad);
+          shGrad.addColorStop(0, 'rgba(74, 55, 40, 0.24)');
+          shGrad.addColorStop(0.55, 'rgba(74, 55, 40, 0.08)');
+          shGrad.addColorStop(1, 'rgba(74, 55, 40, 0)');
+          ctx.translate(cx, baseBottomY);
+          ctx.scale(1, 0.22);
+          ctx.fillStyle = shGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, shadowRad, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Enlarged product image with crisp soft 3D drop-shadow
+          const img = imgs[idx];
+          if (img) {
+            const sc = Math.min(maxP / img.width, maxP / img.height);
+            const pw = img.width * sc;
+            const ph = img.height * sc;
+            ctx.save();
+            ctx.shadowColor = 'rgba(74, 55, 40, 0.24)';
+            ctx.shadowBlur = 18;
+            ctx.shadowOffsetY = 10;
+            ctx.drawImage(img, cx - pw / 2, baseBottomY - ph - 6, pw, ph);
+            ctx.restore();
+          }
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = INK;
+          ctx.font = nameFont;
+          ctx.fillText(it.name, cx, 1662);
+          ctx.fillStyle = ACCENT;
+          ctx.font = qtyFont;
+          ctx.fillText(`×${it.qty}`, cx, 1712);
+        });
+      }
+
+      // 7. Minimal Footer
+      ctx.strokeStyle = LINE_STRONG;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, 1784);
+      ctx.lineTo(W - padX, 1784);
+      ctx.stroke();
+
+      ctx.fillStyle = INK_SOFT;
+      ctx.font = '500 29px "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('苗栗竹南・四方鮮乳酪故事館', padX, 1842);
+      ctx.textAlign = 'right';
+      ctx.fillText(state.dateStr, W - padX, 1842);
+
+      return canvas;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-note');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const state = readCardState();
+      renderDomCard(state);
+
+      const dlBtn = document.getElementById('btn-download-card');
+      dlBtn.addEventListener('click', async () => {
+        dlBtn.disabled = true;
+        try {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+          const canvas = await exportHighResCardPng(state);
+          const safeNick = (state.nick || 'milkdrop').replace(/[\\/:*?"<>|]/g, '');
+          const dataUrl = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.download = `小乳滴戰績卡_${safeNick}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          showToast('已下載高畫質 9:16 專屬戰績卡！');
+        } catch (err) {
+          showToast('匯出失敗，請直接截圖收藏喔！');
+        } finally {
+          dlBtn.disabled = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
