@@ -218,13 +218,15 @@ const CONFIG = {
     },
   ],
 
-  /* 三大特殊道具 */
+  /* 三大特殊道具（優等生優格同時計入商品收集，+30 分並啟動 5 秒磁吸） */
   powerups: {
     magnet: {
       id: 'magnet',
-      name: '優等生磁鐵',
+      productId: 'yogurt_magnet',
+      name: '優等生優格（磁鐵）',
       hudLabel: '優等生吸鐵',
-      durationSec: 5.5,
+      durationSec: 5.0,
+      bonusPoints: 30,
       warningSec: 1.5,
       pullRadius: 360,
       textureKey: 'powerup_yogurt',
@@ -354,14 +356,32 @@ const CONFIG = {
     },
   ],
 
-  /* 8 款四方鮮乳收集商品（依知識庫真實資訊、嚴禁醫療或保健療效宣稱） */
+  /* 18 款四方鮮乳收集商品（含優等生優格磁鐵 +30 分；依分數分級調整出現權重與高度，高分商品更稀有或位於高處！） */
   products: [
+    {
+      id: 'yogurt_magnet',
+      name: '優等生優格',
+      category: '牧場發酵優格（磁吸道具）',
+      points: 30,
+      weight: 0, // 由稀有道具波次於高處生成，不走一般隨機池
+      spawnTier: 'high',
+      displayHeight: 74,
+      textureKey: 'powerup_yogurt',
+      imgPath: './assets/sprites/powerup_yogurt.png',
+      priceText: '參考價：單罐 45 元 / 6 入組 250 元',
+      description: '四方鮮乳無加糖優等生優格，以自家牧場鮮乳發酵製成，綿密微酸清爽順口；在遊戲中同時啟動 5 秒鮮乳磁場並直接獲得 30 分！',
+      tip: '看到空中發光的優等生優格一定要跳起來抓，一口氣拿 30 分再磁吸 5 秒把商品全掃光！',
+      recTag: '神級磁吸商品',
+      recHeadline: '你抓到了超稀有的「優等生優格」！',
+      recQuote: '優等生無加糖優格不只在遊戲裡幫你磁吸商品 5 秒還狂加 30 分，在四方鮮乳酪故事館門市也是人氣必買的清爽原味優格喔！',
+    },
     {
       id: 'whole_milk',
       name: '全脂鮮乳',
       category: '牧場直送鮮乳',
-      points: 12,
-      weight: 16,
+      points: 15,
+      weight: 8,
+      spawnTier: 'high',
       displayHeight: 74,
       textureKey: 'prod_whole_milk',
       imgPath: './assets/products/prod_whole_milk.png',
@@ -376,8 +396,9 @@ const CONFIG = {
       id: 'lowfat_milk',
       name: '低脂鮮乳',
       category: '牧場直送鮮乳',
-      points: 12,
-      weight: 12,
+      points: 15,
+      weight: 7,
+      spawnTier: 'high',
       displayHeight: 74,
       textureKey: 'prod_lowfat_milk',
       imgPath: './assets/products/prod_lowfat_milk.png',
@@ -392,8 +413,9 @@ const CONFIG = {
       id: 'choco_milk',
       name: '巧克力牛奶',
       category: '香濃調味乳',
-      points: 13,
-      weight: 12,
+      points: 12,
+      weight: 9,
+      spawnTier: 'mid',
       displayHeight: 74,
       textureKey: 'prod_choco_milk',
       imgPath: './assets/products/prod_choco_milk.png',
@@ -408,8 +430,9 @@ const CONFIG = {
       id: 'malt_milk',
       name: '麥芽牛奶',
       category: '香濃調味乳',
-      points: 13,
-      weight: 11,
+      points: 12,
+      weight: 8,
+      spawnTier: 'mid',
       displayHeight: 74,
       textureKey: 'prod_malt_milk',
       imgPath: './assets/products/prod_malt_milk.png',
@@ -424,8 +447,9 @@ const CONFIG = {
       id: 'whey_sparkling',
       name: '乳清氣泡飲',
       category: '常溫特色飲品',
-      points: 16,
-      weight: 14,
+      points: 20,
+      weight: 5,
+      spawnTier: 'high',
       displayHeight: 78,
       textureKey: 'prod_whey_sparkling',
       imgPath: './assets/products/prod_whey_sparkling.png',
@@ -438,10 +462,11 @@ const CONFIG = {
     },
     {
       id: 'gouda_balls',
-      name: '高達起司脆球',
+      name: '高達脆球',
       category: '常溫天然起司零食',
-      points: 14,
-      weight: 13,
+      points: 5,
+      weight: 15,
+      spawnTier: 'low',
       displayHeight: 68,
       textureKey: 'prod_gouda_balls',
       imgPath: './assets/products/prod_gouda_balls.png',
@@ -449,31 +474,33 @@ const CONFIG = {
       description: '榮獲 2025 年新味食潮獎！以 100% 天然熟成高達起司採非油炸真空乾燥技術製成，原汁原味保留濃郁熟成奶香與酥脆口感。',
       tip: '常溫保存 12 個月超方便，辦公室解饞、追劇點心或送禮都超涮嘴！',
       recTag: '新味食潮獎熱銷伴手禮',
-      recHeadline: '你把「高達起司脆球」掃光啦！',
-      recQuote: '懂吃喔！高達起司脆球榮獲 2025 年新味食潮獎，100% 天然起司非油炸真空乾燥，咬下去喀滋酥脆、濃郁起司香在館內真的夯爆了，免冷藏伴手禮首選！',
+      recHeadline: '你把「高達脆球」掃光啦！',
+      recQuote: '懂吃喔！高達脆球榮獲 2025 年新味食潮獎，100% 天然起司非油炸真空乾燥，咬下去喀滋酥脆、濃郁起司香在館內真的夯爆了，免冷藏伴手禮首選！',
     },
     {
       id: 'mozza_balls',
-      name: '莫札起司脆球',
+      name: '莫札脆球',
       category: '常溫天然起司零食',
-      points: 14,
-      weight: 12,
+      points: 5,
+      weight: 15,
+      spawnTier: 'low',
       displayHeight: 68,
       textureKey: 'prod_mozza_balls',
       imgPath: './assets/products/prod_mozza_balls.png',
       priceText: '參考價：單包 50 元 / 十包組合特價 465 元',
       description: '榮獲 2025 年新味食潮獎！選用四方自製天然莫札瑞拉起司非油炸真空乾燥製成，帶有淡雅清新鹹香，每一口都酥脆卡滋。',
-      tip: '單吃越嚼越香，也可以跟高達口味湊十包組合，兩種天然起司一次滿足！',
+      tip: '單吃越嚼越香，也可以跟高達脆球湊十包組合，兩種天然起司一次滿足！',
       recTag: '涮嘴起司零嘴推薦',
-      recHeadline: '你是「莫札起司脆球」頭號粉絲！',
-      recQuote: '莫札起司脆球淡雅鹹香又卡滋酥脆，100% 天然起司非油炸製成，小乳滴最推跟高達口味一起帶回家，金價喔依西！免冷藏送禮超方便！',
+      recHeadline: '你是「莫札脆球」頭號粉絲！',
+      recQuote: '莫札脆球淡雅鹹香又卡滋酥脆，100% 天然起司非油炸製成，小乳滴最推跟高達脆球一起帶回家，金價喔依西！免冷藏送禮超方便！',
     },
     {
       id: 'milk_crackers',
-      name: '鮮乳餅乾',
+      name: '牛奶餅乾',
       category: '常溫伴手禮零食',
-      points: 13,
-      weight: 10,
+      points: 8,
+      weight: 12,
+      spawnTier: 'low_mid',
       displayHeight: 56,
       textureKey: 'prod_milk_crackers',
       imgPath: './assets/products/prod_milk_crackers.png',
@@ -481,19 +508,20 @@ const CONFIG = {
       description: '以四方鮮乳、自產天然鮮奶油與優質小麥烘焙而成，口感酥脆溫和奶香四溢，獨立八小包裝不怕受潮，隨時隨地好分享。',
       tip: '除了單吃品嚐溫潤奶香，拿來搭配四方起司或季節果醬簡直是頂配下午茶！',
       recTag: '經典常溫伴手禮',
-      recHeadline: '你收穫了滿滿「四方鮮乳餅乾」！',
-      recQuote: '常溫熱銷伴手禮首推鮮乳餅乾！用四方鮮乳和自產天然鮮奶油烘焙，1 盒 8 包獨立包裝不怕受潮，來故事館搭配天然起司或果醬一起逛最對味！',
+      recHeadline: '你收穫了滿滿「四方牛奶餅乾」！',
+      recQuote: '常溫熱銷伴手禮首推牛奶餅乾！用四方鮮乳和自產天然鮮奶油烘焙，1 盒 8 包獨立包裝不怕受潮，來故事館搭配天然起司或果醬一起逛最對味！',
     },
     {
       id: 'milk_popsicle',
       name: '鮮奶冰棒',
       category: '牧場清爽冰品',
       points: 5,
-      weight: 10,
+      weight: 15,
+      spawnTier: 'low',
       displayHeight: 74,
       textureKey: 'prod_milk_popsicle',
       imgPath: './assets/products/prod_milk_popsicle.png',
-      priceText: '參考價：單支 35 元 / 20 入家庭盒 600 元',
+      priceText: '參考價：單支 30 元 / 20 入家庭盒 600 元',
       description: '成分單純、以四方自有牧場鮮乳製成的原味鮮奶冰棒，不加繁複人工香料，咬下去滿口清涼自然乳香。',
       tip: '逛完鮮乳酪故事館來一支原味鮮奶冰棒，清甜消暑、大人小孩都愛！',
       recTag: '清涼奶香冰品',
@@ -502,46 +530,49 @@ const CONFIG = {
     },
     {
       id: 'milk_pudding_orig',
-      name: '原味鮮奶酪',
+      name: '原味奶酪',
       category: '手作鮮乳甜點',
       points: 5,
-      weight: 10,
+      weight: 14,
+      spawnTier: 'low',
       displayHeight: 56,
       textureKey: 'prod_milk_pudding_orig',
       imgPath: './assets/products/prod_milk_pudding_orig.png',
-      priceText: '參考價：單杯 40 元 / 3 入組 115 元',
-      description: '以 100% 四方鮮乳細火慢凝製成的原味鮮奶酪，口感細緻滑嫩、入口即化，散發溫潤醇厚的純粹鮮奶香氣。',
+      priceText: '參考價：單個 45 元 / 3 入組 120 元',
+      description: '以 100% 四方鮮乳細火慢凝製成的原味奶酪，口感細緻滑嫩、入口即化，散發溫潤醇厚的純粹鮮奶香氣。',
       tip: '冰冰涼涼直接挖著吃最能感受滑嫩奶香，也能搭一點果醬變身午茶甜點！',
       recTag: '人氣滑嫩甜點',
-      recHeadline: '你收集了滿滿「原味鮮奶酪」！',
-      recQuote: '100% 四方鮮乳做成的原味鮮奶酪滑嫩到入口即化！來故事館逛一圈順手帶一組 3 入回家，當飯後點心超幸福！',
+      recHeadline: '你收集了滿滿「原味奶酪」！',
+      recQuote: '100% 四方鮮乳做成的原味奶酪滑嫩到入口即化！來故事館逛一圈順手帶一組 3 入回家，當飯後點心超幸福！',
     },
     {
       id: 'milk_pudding_choco',
-      name: '巧克力鮮奶酪',
+      name: '巧克力奶酪',
       category: '手作鮮乳甜點',
       points: 5,
-      weight: 10,
+      weight: 14,
+      spawnTier: 'low',
       displayHeight: 56,
       textureKey: 'prod_milk_pudding_choco',
       imgPath: './assets/products/prod_milk_pudding_choco.png',
-      priceText: '參考價：單杯 40 元 / 3 入組 115 元',
+      priceText: '參考價：單個 45 元 / 3 入組 120 元',
       description: '嚴選四方鮮乳融合香濃可可粉製成，滑順綿密的奶酪中帶出迷人可可韻味，香甜順口不膩人。',
-      tip: '推薦和原味鮮奶酪一起帶，一口純粹奶香、一口濃郁可可雙重滿足！',
+      tip: '推薦和原味奶酪一起帶，一口純粹奶香、一口濃郁可可雙重滿足！',
       recTag: '可可控必吃甜點',
-      recHeadline: '你是「巧克力鮮奶酪」甜點達人！',
-      recQuote: '濃郁可可配上滑嫩鮮奶酪真的超犯規！來故事館點心櫃記得挑幾杯巧克力鮮奶酪，下午茶直接升級！',
+      recHeadline: '你是「巧克力奶酪」甜點達人！',
+      recQuote: '濃郁可可配上滑嫩奶酪真的超犯規！來故事館點心櫃記得挑幾杯巧克力奶酪，下午茶直接升級！',
     },
     {
       id: 'milk_toast',
       name: '鮮奶吐司',
       category: '牧場手作烘焙',
       points: 10,
-      weight: 9,
+      weight: 10,
+      spawnTier: 'mid',
       displayHeight: 72,
       textureKey: 'prod_milk_toast',
       imgPath: './assets/products/prod_milk_toast.png',
-      priceText: '參考價：切片 6 入包 90 元 / 整條 95 元',
+      priceText: '參考價：切片 95 元 / 未切 100 元',
       description: '100% 以四方鮮乳取代水，嚴選日本麵粉、自產鮮奶油與天然酵母發酵烘焙，無添加色素香精，口感綿密濕潤 Q 彈。',
       tip: '急速冷凍鎖住剛出爐的鮮奶風味，退冰即食或微烤抹奶油都超香！',
       recTag: '早餐人氣王',
@@ -550,10 +581,11 @@ const CONFIG = {
     },
     {
       id: 'icecream_honey',
-      name: '蜂蜜牛奶冰淇淋',
+      name: '原味冰淇淋',
       category: '無添加鮮乳冰淇淋',
       points: 10,
-      weight: 9,
+      weight: 10,
+      spawnTier: 'mid',
       displayHeight: 58,
       textureKey: 'prod_icecream_honey',
       imgPath: './assets/products/prod_icecream_honey.png',
@@ -561,31 +593,33 @@ const CONFIG = {
       description: '以四方鮮乳搭配自然蜂蜜調和而成的經典原味牛奶冰淇淋，無香料、無色素、無防腐劑，呈現溫柔淡雅的蜜奶清香。',
       tip: '稍微回溫 2 分鐘再挖，綿密香滑的鮮乳與蜂蜜香氣會在口中慢慢化開！',
       recTag: '經典人氣冰品',
-      recHeadline: '你超懂吃「蜂蜜牛奶冰淇淋」！',
-      recQuote: '無香料、無色素、無防腐劑的四方蜂蜜牛奶冰淇淋，吃得到真實鮮奶與淡雅花蜜香，逛完故事館一定要來一小杯！',
+      recHeadline: '你超懂吃「原味冰淇淋」！',
+      recQuote: '無香料、無色素、無防腐劑的四方原味冰淇淋，吃得到真實鮮奶與淡雅花蜜香，逛完故事館一定要來一小杯！',
     },
     {
       id: 'icecream_choco',
-      name: '巧克力鮮乳冰淇淋',
+      name: '巧克力冰淇淋',
       category: '無添加鮮乳冰淇淋',
       points: 10,
-      weight: 9,
+      weight: 10,
+      spawnTier: 'mid',
       displayHeight: 58,
       textureKey: 'prod_icecream_choco',
       imgPath: './assets/products/prod_icecream_choco.png',
       priceText: '參考價：小盒 60 元 / 大盒 300 元',
       description: '融合香醇四方鮮乳與濃郁可可製作，堅持無香料、無色素、無防腐劑，每一口都是紮實濃滑的大人系巧克力乳香。',
-      tip: '配上一片四方鮮乳餅乾一起沾著吃，瞬間變身故事館隱藏版聖代！',
+      tip: '配上一片四方牛奶餅乾一起沾著吃，瞬間變身故事館隱藏版聖代！',
       recTag: '濃郁可可冰品',
-      recHeadline: '你把「巧克力鮮乳冰淇淋」通通收藏啦！',
+      recHeadline: '你把「巧克力冰淇淋」通通收藏啦！',
       recQuote: '濃醇巧克力加上四方鮮乳的綿密口感真的超療癒，無添加配方吃起來更安心，來門市冰櫃千萬別錯過！',
     },
     {
       id: 'icecream_strawberry',
-      name: '草莓牛奶冰淇淋',
+      name: '草莓冰淇淋',
       category: '無添加鮮乳冰淇淋',
       points: 10,
-      weight: 8,
+      weight: 9,
+      spawnTier: 'mid',
       displayHeight: 58,
       textureKey: 'prod_icecream_strawberry',
       imgPath: './assets/products/prod_icecream_strawberry.png',
@@ -593,15 +627,16 @@ const CONFIG = {
       description: '四方鮮乳「鮮採日記」系列草莓冰淇淋，將香甜草莓果韻拌入自家牧場鮮乳，酸甜果香與濃醇奶香完美交織。',
       tip: '粉嫩酸甜的滋味最受大小朋友歡迎，是故事館打卡必吃人氣口味！',
       recTag: '鮮採果香必吃',
-      recHeadline: '你收集了滿滿「草莓牛奶冰淇淋」！',
+      recHeadline: '你收集了滿滿「草莓冰淇淋」！',
       recQuote: '酸酸甜甜的鮮採日記草莓冰淇淋配上四方濃郁鮮奶，吃一口就有滿滿幸福感，逛故事館一定要犒賞自己一杯！',
     },
     {
       id: 'icecream_saltkoji',
-      name: '鹽麴牛奶冰淇淋',
+      name: '鹽麴冰淇淋',
       category: '無添加鮮乳冰淇淋',
       points: 10,
-      weight: 8,
+      weight: 9,
+      spawnTier: 'mid',
       displayHeight: 58,
       textureKey: 'prod_icecream_saltkoji',
       imgPath: './assets/products/prod_icecream_saltkoji.png',
@@ -609,24 +644,25 @@ const CONFIG = {
       description: '特別選用台鹽生技鹽麴融合四方鮮乳製成，無香料、無色素、無防腐劑，微鹹回甘宛如海鹽焦糖般提出多層次濃郁奶香。',
       tip: '吃過一次就會驚豔的特色口味，微鹹不膩、尾韻乳香特別迷人！',
       recTag: '行家限定口味',
-      recHeadline: '內行喔！你超愛「鹽麴牛奶冰淇淋」！',
+      recHeadline: '內行喔！你超愛「鹽麴冰淇淋」！',
       recQuote: '鹽麴與四方鮮乳激盪出微鹹回甘的層次奶香，就像大人系海鹽焦糖一樣迷人，來故事館一定要嚐嚐看這款招牌特色冰！',
     },
     {
       id: 'whey_kefir',
       name: '乳清優酪乳',
       category: '牧場發酵乳品',
-      points: 15,
-      weight: 10,
+      points: 12,
+      weight: 9,
+      spawnTier: 'mid',
       displayHeight: 76,
       textureKey: 'prod_whey_kefir',
       imgPath: './assets/products/prod_whey_kefir.png',
-      priceText: '參考價：大瓶 936ml 135 元 / 小瓶 200ml 40 元',
+      priceText: '參考價：大瓶 120 元 / 小瓶 40 元',
       description: '四方鮮乳 Kefir 乳清優酪乳，結合新鮮鮮乳與起司乳清自然發酵而成，口感輕盈微酸、順口好喝，散發清新的發酵乳香。',
       tip: '冰涼搖勻後直接飲用，清爽微酸的風味很適合早餐或餐後搭配享用！',
       recTag: '清爽發酵乳首選',
       recHeadline: '你收穫了超多瓶「乳清優酪乳」！',
-      recQuote: '高分又清爽的 Kefir 乳清優酪乳喝起來微酸順口完全不厚重，來到四方鮮乳酪故事館記得順手帶一瓶回家細細品嚐！',
+      recQuote: '清爽順口的 Kefir 乳清優酪乳喝起來微酸完全不厚重，來到四方鮮乳酪故事館記得順手帶一瓶回家細細品嚐！',
     },
   ],
 
@@ -2529,8 +2565,9 @@ class MilkdropGameScene extends Phaser.Scene {
     this.load.image('powerup_gouda', './assets/sprites/powerup_gouda.png');
     this.load.image('powerup_cow', './assets/sprites/powerup_cow.png');
 
-    // 8 Collectible products
+    // 18 Collectible products (skip yogurt_magnet which shares textureKey powerup_yogurt)
     CONFIG.products.forEach((p) => {
+      if (p.textureKey === 'powerup_yogurt') return;
       this.load.image(p.textureKey, p.imgPath);
     });
   }
@@ -4332,13 +4369,14 @@ class MilkdropGameScene extends Phaser.Scene {
   }
 
   pickWeightedProduct() {
-    const totalW = CONFIG.products.reduce((acc, p) => acc + p.weight, 0);
+    const pool = CONFIG.products.filter((p) => (p.weight || 0) > 0);
+    const totalW = pool.reduce((acc, p) => acc + p.weight, 0);
     let r = Math.random() * totalW;
-    for (const p of CONFIG.products) {
+    for (const p of pool) {
       r -= p.weight;
       if (r <= 0) return p;
     }
-    return CONFIG.products[0];
+    return pool[0] || CONFIG.products[0];
   }
 
   createProductEntity(prod, x, y) {
@@ -4358,6 +4396,7 @@ class MilkdropGameScene extends Phaser.Scene {
     });
   }
 
+  /* 依商品分數與高度分級生成：高分商品（15~20分）出現率較低且優先放高處（跳躍／二段跳獎勵）！ */
   spawnProductPattern() {
     const spawnX = this.worldW + 90;
     const roll = Math.random();
@@ -4367,14 +4406,30 @@ class MilkdropGameScene extends Phaser.Scene {
     for (let i = 0; i < count; i++) {
       const prod = this.pickWeightedProduct();
       const x = spawnX + i * 108;
+      const tier = prod.spawnTier || 'mid';
       let y;
-      if (patternType < 0.36) {
-        y = this.groundY - 56;
-      } else if (patternType < 0.74) {
-        const arc = count === 3 ? (i === 1 ? 44 : 0) : i * 24;
-        y = this.groundY - 125 - arc;
+
+      if (tier === 'high') {
+        // 高分稀有商品（乳清氣泡飲 20 分、全脂/低脂鮮乳 15 分）：主要位於高空（二段跳／起司飛行獎勵）
+        const highBand = Math.random() < 0.82
+          ? Phaser.Math.Between(186, 236)
+          : Phaser.Math.Between(142, 174);
+        y = this.groundY - highBand;
+      } else if (tier === 'mid') {
+        // 中高分商品（10~12 分）：跳躍弧線中層至中高層
+        const arc = count === 3 ? (i === 1 ? 38 : 0) : i * 22;
+        y = this.groundY - (patternType < 0.25 ? 88 : 132) - arc;
+      } else if (tier === 'low_mid') {
+        // 輕量點心（牛奶餅乾 8 分）：低至中層
+        y = patternType < 0.5 ? this.groundY - 62 : this.groundY - 122;
       } else {
-        y = this.groundY - 196 - (i === 1 ? 26 : 0);
+        // 基礎 5 分人氣點心：地面奔跑與低跳即可輕鬆連擊收集
+        if (patternType < 0.56) {
+          y = this.groundY - 56;
+        } else {
+          const arc = count === 3 ? (i === 1 ? 34 : 0) : i * 18;
+          y = this.groundY - 102 - arc;
+        }
       }
       this.createProductEntity(prod, x, y);
     }
@@ -4408,7 +4463,9 @@ class MilkdropGameScene extends Phaser.Scene {
     const x = this.worldW + 120;
     const y = chosenKey === 'cowRush'
       ? this.groundY - Phaser.Math.Between(96, 136)
-      : this.groundY - Phaser.Math.Between(125, 195);
+      : chosenKey === 'magnet'
+        ? this.groundY - Phaser.Math.Between(155, 215)
+        : this.groundY - Phaser.Math.Between(125, 195);
 
     const shadow = this.add.ellipse(x, this.groundY - 2, 58, 13, 0x4A321F, 0.26).setDepth(13);
     const halo = this.add.image(x, y, 'fx_halo').setDepth(14).setScale(1.06).setTint(0xFFF3B0);
@@ -4765,7 +4822,9 @@ class MilkdropGameScene extends Phaser.Scene {
   activatePowerup(key, x, y) {
     const def = CONFIG.powerups[key];
     this.powerupTimers[key] = def.durationSec;
-    this.score += CONFIG.scoring.powerupBonus;
+    if (key !== 'magnet') {
+      this.score += CONFIG.scoring.powerupBonus;
+    }
     UI.popHudScore(false);
 
     let ringColor = 0x7BC3FA;
@@ -4785,10 +4844,19 @@ class MilkdropGameScene extends Phaser.Scene {
       this.spawnFloatingText(x, y - 24, '變身阿拉滴・上下拖曳!', '#C4590C', 30);
       this.spawnBurst(x, y, 0xFFE07D, 16, true);
     } else {
+      // 優等生優格磁鐵：同時算作高價值商品（+30 分，計入戰利品與收集件數）＋ 磁吸 5 秒！
       ringColor = 0x7BC3FA;
+      const mult = this.powerupTimers.cowRush > 0 ? CONFIG.powerups.cowRush.scoreMultiplier : 1;
+      const yogurtPts = (def.bonusPoints || 30) * mult;
+      this.score += yogurtPts;
+      this.itemsCount += 1;
+      const prodId = def.productId || 'yogurt_magnet';
+      this.collectedMap[prodId] = (this.collectedMap[prodId] || 0) + 1;
+      this.spawnFlyToHud(def.textureKey, x, y, 0.56);
+
       SFX.powerup('magnet');
-      UI.showPowerupBanner('優等生鮮乳磁場全開！商品自動吸進來！', 'theme-magnet');
-      this.spawnFloatingText(x, y - 24, '優等生磁鐵啟動!', '#1E63A6', 30);
+      UI.showPowerupBanner(`優等生優格 +${yogurtPts} 分！磁吸 5 秒全開！`, 'theme-magnet');
+      this.spawnFloatingText(x, y - 26, `+${yogurtPts} 磁吸 5 秒!`, '#1E63A6', 30);
       this.spawnBurst(x, y, 0x7BC3FA, 16, true);
     }
 
