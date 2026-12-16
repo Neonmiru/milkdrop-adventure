@@ -210,7 +210,7 @@ const CONFIG = {
       isCowSleep: true,
       idleKey: 'player_cow',
       runKey: 'player_cow_run',
-      isSpritesheet: false,
+      isSpritesheet: true,
       trailTint: 0xB8E6FF,
       jumpPitchMul: 0.88,
       signatureProductId: 'whole_milk',
@@ -484,6 +484,150 @@ const CONFIG = {
       recHeadline: '你收穫了滿滿「四方鮮乳餅乾」！',
       recQuote: '常溫熱銷伴手禮首推鮮乳餅乾！用四方鮮乳和自產天然鮮奶油烘焙，1 盒 8 包獨立包裝不怕受潮，來故事館搭配天然起司或果醬一起逛最對味！',
     },
+    {
+      id: 'milk_popsicle',
+      name: '鮮奶冰棒',
+      category: '牧場清爽冰品',
+      points: 5,
+      weight: 10,
+      displayHeight: 74,
+      textureKey: 'prod_milk_popsicle',
+      imgPath: './assets/products/prod_milk_popsicle.png',
+      priceText: '參考價：單支 35 元 / 20 入家庭盒 600 元',
+      description: '成分單純、以四方自有牧場鮮乳製成的原味鮮奶冰棒，不加繁複人工香料，咬下去滿口清涼自然乳香。',
+      tip: '逛完鮮乳酪故事館來一支原味鮮奶冰棒，清甜消暑、大人小孩都愛！',
+      recTag: '清涼奶香冰品',
+      recHeadline: '你超愛冰涼「四方鮮奶冰棒」！',
+      recQuote: '太陽大大的牧場最適合來一支四方鮮奶冰棒啦！成分單純、自然乳香不甜膩，來故事館門市馬上就能清涼開吃！',
+    },
+    {
+      id: 'milk_pudding_orig',
+      name: '原味鮮奶酪',
+      category: '手作鮮乳甜點',
+      points: 5,
+      weight: 10,
+      displayHeight: 56,
+      textureKey: 'prod_milk_pudding_orig',
+      imgPath: './assets/products/prod_milk_pudding_orig.png',
+      priceText: '參考價：單杯 40 元 / 3 入組 115 元',
+      description: '以 100% 四方鮮乳細火慢凝製成的原味鮮奶酪，口感細緻滑嫩、入口即化，散發溫潤醇厚的純粹鮮奶香氣。',
+      tip: '冰冰涼涼直接挖著吃最能感受滑嫩奶香，也能搭一點果醬變身午茶甜點！',
+      recTag: '人氣滑嫩甜點',
+      recHeadline: '你收集了滿滿「原味鮮奶酪」！',
+      recQuote: '100% 四方鮮乳做成的原味鮮奶酪滑嫩到入口即化！來故事館逛一圈順手帶一組 3 入回家，當飯後點心超幸福！',
+    },
+    {
+      id: 'milk_pudding_choco',
+      name: '巧克力鮮奶酪',
+      category: '手作鮮乳甜點',
+      points: 5,
+      weight: 10,
+      displayHeight: 56,
+      textureKey: 'prod_milk_pudding_choco',
+      imgPath: './assets/products/prod_milk_pudding_choco.png',
+      priceText: '參考價：單杯 40 元 / 3 入組 115 元',
+      description: '嚴選四方鮮乳融合香濃可可粉製成，滑順綿密的奶酪中帶出迷人可可韻味，香甜順口不膩人。',
+      tip: '推薦和原味鮮奶酪一起帶，一口純粹奶香、一口濃郁可可雙重滿足！',
+      recTag: '可可控必吃甜點',
+      recHeadline: '你是「巧克力鮮奶酪」甜點達人！',
+      recQuote: '濃郁可可配上滑嫩鮮奶酪真的超犯規！來故事館點心櫃記得挑幾杯巧克力鮮奶酪，下午茶直接升級！',
+    },
+    {
+      id: 'milk_toast',
+      name: '鮮奶吐司',
+      category: '牧場手作烘焙',
+      points: 10,
+      weight: 9,
+      displayHeight: 72,
+      textureKey: 'prod_milk_toast',
+      imgPath: './assets/products/prod_milk_toast.png',
+      priceText: '參考價：切片 6 入包 90 元 / 整條 95 元',
+      description: '100% 以四方鮮乳取代水，嚴選日本麵粉、自產鮮奶油與天然酵母發酵烘焙，無添加色素香精，口感綿密濕潤 Q 彈。',
+      tip: '急速冷凍鎖住剛出爐的鮮奶風味，退冰即食或微烤抹奶油都超香！',
+      recTag: '早餐人氣王',
+      recHeadline: '你把香噴噴「鮮奶吐司」抱回家啦！',
+      recQuote: '這條鮮奶吐司 100% 用鮮奶取代水、搭自產鮮奶油烘焙，退冰吃就濕潤 Q 彈，配四方鮮乳當早餐根本絕配！',
+    },
+    {
+      id: 'icecream_honey',
+      name: '蜂蜜牛奶冰淇淋',
+      category: '無添加鮮乳冰淇淋',
+      points: 10,
+      weight: 9,
+      displayHeight: 58,
+      textureKey: 'prod_icecream_honey',
+      imgPath: './assets/products/prod_icecream_honey.png',
+      priceText: '參考價：小盒 60 元 / 大盒 300 元',
+      description: '以四方鮮乳搭配自然蜂蜜調和而成的經典原味牛奶冰淇淋，無香料、無色素、無防腐劑，呈現溫柔淡雅的蜜奶清香。',
+      tip: '稍微回溫 2 分鐘再挖，綿密香滑的鮮乳與蜂蜜香氣會在口中慢慢化開！',
+      recTag: '經典人氣冰品',
+      recHeadline: '你超懂吃「蜂蜜牛奶冰淇淋」！',
+      recQuote: '無香料、無色素、無防腐劑的四方蜂蜜牛奶冰淇淋，吃得到真實鮮奶與淡雅花蜜香，逛完故事館一定要來一小杯！',
+    },
+    {
+      id: 'icecream_choco',
+      name: '巧克力鮮乳冰淇淋',
+      category: '無添加鮮乳冰淇淋',
+      points: 10,
+      weight: 9,
+      displayHeight: 58,
+      textureKey: 'prod_icecream_choco',
+      imgPath: './assets/products/prod_icecream_choco.png',
+      priceText: '參考價：小盒 60 元 / 大盒 300 元',
+      description: '融合香醇四方鮮乳與濃郁可可製作，堅持無香料、無色素、無防腐劑，每一口都是紮實濃滑的大人系巧克力乳香。',
+      tip: '配上一片四方鮮乳餅乾一起沾著吃，瞬間變身故事館隱藏版聖代！',
+      recTag: '濃郁可可冰品',
+      recHeadline: '你把「巧克力鮮乳冰淇淋」通通收藏啦！',
+      recQuote: '濃醇巧克力加上四方鮮乳的綿密口感真的超療癒，無添加配方吃起來更安心，來門市冰櫃千萬別錯過！',
+    },
+    {
+      id: 'icecream_strawberry',
+      name: '草莓牛奶冰淇淋',
+      category: '無添加鮮乳冰淇淋',
+      points: 10,
+      weight: 8,
+      displayHeight: 58,
+      textureKey: 'prod_icecream_strawberry',
+      imgPath: './assets/products/prod_icecream_strawberry.png',
+      priceText: '參考價：小盒 80 元 / 大盒 480 元',
+      description: '四方鮮乳「鮮採日記」系列草莓冰淇淋，將香甜草莓果韻拌入自家牧場鮮乳，酸甜果香與濃醇奶香完美交織。',
+      tip: '粉嫩酸甜的滋味最受大小朋友歡迎，是故事館打卡必吃人氣口味！',
+      recTag: '鮮採果香必吃',
+      recHeadline: '你收集了滿滿「草莓牛奶冰淇淋」！',
+      recQuote: '酸酸甜甜的鮮採日記草莓冰淇淋配上四方濃郁鮮奶，吃一口就有滿滿幸福感，逛故事館一定要犒賞自己一杯！',
+    },
+    {
+      id: 'icecream_saltkoji',
+      name: '鹽麴牛奶冰淇淋',
+      category: '無添加鮮乳冰淇淋',
+      points: 10,
+      weight: 8,
+      displayHeight: 58,
+      textureKey: 'prod_icecream_saltkoji',
+      imgPath: './assets/products/prod_icecream_saltkoji.png',
+      priceText: '參考價：小盒 60 元',
+      description: '特別選用台鹽生技鹽麴融合四方鮮乳製成，無香料、無色素、無防腐劑，微鹹回甘宛如海鹽焦糖般提出多層次濃郁奶香。',
+      tip: '吃過一次就會驚豔的特色口味，微鹹不膩、尾韻乳香特別迷人！',
+      recTag: '行家限定口味',
+      recHeadline: '內行喔！你超愛「鹽麴牛奶冰淇淋」！',
+      recQuote: '鹽麴與四方鮮乳激盪出微鹹回甘的層次奶香，就像大人系海鹽焦糖一樣迷人，來故事館一定要嚐嚐看這款招牌特色冰！',
+    },
+    {
+      id: 'whey_kefir',
+      name: '乳清優酪乳',
+      category: '牧場發酵乳品',
+      points: 15,
+      weight: 10,
+      displayHeight: 76,
+      textureKey: 'prod_whey_kefir',
+      imgPath: './assets/products/prod_whey_kefir.png',
+      priceText: '參考價：大瓶 936ml 135 元 / 小瓶 200ml 40 元',
+      description: '四方鮮乳 Kefir 乳清優酪乳，結合新鮮鮮乳與起司乳清自然發酵而成，口感輕盈微酸、順口好喝，散發清新的發酵乳香。',
+      tip: '冰涼搖勻後直接飲用，清爽微酸的風味很適合早餐或餐後搭配享用！',
+      recTag: '清爽發酵乳首選',
+      recHeadline: '你收穫了超多瓶「乳清優酪乳」！',
+      recQuote: '高分又清爽的 Kefir 乳清優酪乳喝起來微酸順口完全不厚重，來到四方鮮乳酪故事館記得順手帶一瓶回家細細品嚐！',
+    },
   ],
 
   /* 4 個特殊成就徽章（鮮乳收藏家集滿 500 件自動晉升為「鮮乳大富翁」） */
@@ -574,6 +718,15 @@ const PRODUCT_FX_COLORS = {
   gouda_balls: 0xFFD24C,     // 熟成起司金
   mozza_balls: 0xFFF2B2,     // 莫札奶黃
   milk_crackers: 0xF5C26B,   // 餅乾奶油金
+  milk_popsicle: 0x8ED4F6,   // 冰棒晴空藍
+  milk_pudding_orig: 0xA8E6F0, // 奶酪清新藍
+  milk_pudding_choco: 0xB87A4B, // 奶酪可可棕
+  milk_toast: 0xF4C57A,      // 吐司金黃
+  icecream_honey: 0xFFE699,  // 蜂蜜奶油黃
+  icecream_choco: 0xA3683E,  // 巧克力可可
+  icecream_strawberry: 0xF58A9B, // 草莓粉紅
+  icecream_saltkoji: 0x5BAAD6,   // 鹽麴海藍
+  whey_kefir: 0x9CD6F5,      // 優酪乳清爽藍
 };
 
 /* ============================================================================
@@ -2358,7 +2511,10 @@ class MilkdropGameScene extends Phaser.Scene {
     this.load.image('player_normal_idle', './assets/sprites/player_normal_idle.png');
     this.load.image('player_normal_sleep', './assets/sprites/player_normal_sleep.png');
     this.load.image('player_cow', './assets/sprites/player_cow.png?v=20261213f');
-    this.load.image('player_cow_run', './assets/sprites/player_cow_run.png?v=20261213f');
+    this.load.spritesheet('player_cow_run', './assets/sprites/player_cow_run_sheet.png?v=20261216a', {
+      frameWidth: 220,
+      frameHeight: 240,
+    });
     this.load.image('player_ride_cow', './assets/sprites/player_ride_cow.png');
     this.load.image('player_glide_cheese', './assets/sprites/player_glide_cheese.png');
     this.load.image('player_cow_ride_cow', './assets/sprites/player_cow_ride_cow.png?v=20261213f');
@@ -2389,6 +2545,16 @@ class MilkdropGameScene extends Phaser.Scene {
           key: 'anim_milkdrop_run',
           frames: this.anims.generateFrameNumbers('player_normal_run', { start: 0, end: 9 }),
           frameRate: 16,
+          repeat: -1,
+        });
+      }
+    }
+    if (this.textures.exists('player_cow_run') && this.textures.get('player_cow_run').frameTotal > 1) {
+      if (!this.anims.exists('anim_cow_run')) {
+        this.anims.create({
+          key: 'anim_cow_run',
+          frames: this.anims.generateFrameNumbers('player_cow_run', { start: 0, end: 7 }),
+          frameRate: 15,
           repeat: -1,
         });
       }
@@ -3203,9 +3369,13 @@ class MilkdropGameScene extends Phaser.Scene {
       this.player.setTexture(glideKey);
       this.scaleSpriteToHeight(this.player, 138);
     } else if (this.skinId === 'cow') {
-      if (isRunning && this.textures.exists('player_cow_run')) {
+      if (isRunning && this.anims.exists('anim_cow_run')) {
+        this.player.setTexture('player_cow_run', 0);
+        this.scaleSpriteToHeight(this.player, 128);
+        this.player.play('anim_cow_run');
+      } else if (isRunning && this.textures.exists('player_cow_run')) {
         this.player.setTexture('player_cow_run');
-        this.scaleSpriteToHeight(this.player, 120);
+        this.scaleSpriteToHeight(this.player, 124);
       } else {
         this.player.setTexture('player_cow');
         this.scaleSpriteToHeight(this.player, 114);
@@ -3956,13 +4126,12 @@ class MilkdropGameScene extends Phaser.Scene {
         }
       }
 
-      // Playful lively running stride bounce for cow-costume / cow-rush
-      if (this.isGrounded && (this.skinId === 'cow' || isCowRush)) {
-        const wobbleFreq = isCowRush ? 16 : 15;
-        const stride = Math.sin(this.elapsedSec * wobbleFreq);
-        const bounce = Math.abs(stride) * (isCowRush ? 7 : 9);
+      // Playful lively gallop bounce during Cow Rush (cow-costume now uses true 8-frame anim_cow_run!)
+      if (this.isGrounded && isCowRush) {
+        const stride = Math.sin(this.elapsedSec * 16);
+        const bounce = Math.abs(stride) * 7;
         this.player.y = this.groundY - bounce;
-        this.player.setAngle(stride * (isCowRush ? 5 : 6.5));
+        this.player.setAngle(stride * 5);
         if (!prefersReducedMotion() && !this.tweens.isTweening(this.player)) {
           const sq = Math.abs(stride) * 0.055;
           this.player.setScale(this.player.baseScaleX * (1 - sq * 0.6), this.player.baseScaleY * (1 + sq));

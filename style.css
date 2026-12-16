@@ -2042,8 +2042,8 @@ kbd {
 .ach-prog { font-size: 12.5px; font-weight: 900; color: var(--warm-orange-dark); margin-top: 3px; }
 .ach-slot.unlocked .ach-prog { color: var(--pasture-green-dark); }
 
-/* Collected Loot Grid (Fits up to 8 items cleanly in 4x2 inside Tab Panel!) */
-.loot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; align-content: start; }
+/* Collected Loot Grid (Fits 8 items at a glance, smoothly scrollable when >8 of 17 products collected!) */
+.loot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; align-content: start; overflow-y: auto; padding-right: 2px; touch-action: pan-y; }
 .loot-item-btn {
   position: relative;
   display: flex;
