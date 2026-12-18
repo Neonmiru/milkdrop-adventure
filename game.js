@@ -245,8 +245,8 @@ const CONFIG = {
     },
     cowRush: {
       id: 'cowRush',
-      name: '黑白乳牛衝刺',
-      hudLabel: '騎牛衝刺 ×2',
+      name: '哞哞衝刺',
+      hudLabel: '騎哞哞衝刺 ×2',
       durationSec: 6.5,
       warningSec: 1.5,
       scoreMultiplier: 2,
@@ -368,7 +368,7 @@ const CONFIG = {
       displayHeight: 74,
       textureKey: 'powerup_yogurt',
       imgPath: './assets/sprites/powerup_yogurt.png',
-      priceText: '參考價：單罐 45 元 / 6 入組 250 元',
+      priceText: '參考價：大罐 250 元 / 小罐 160 元',
       description: '四方鮮乳無加糖優等生優格，以自家牧場鮮乳發酵製成，綿密微酸清爽順口；在遊戲中同時啟動 5 秒鮮乳磁場並直接獲得 30 分！',
       tip: '看到空中發光的優等生優格一定要跳起來抓，一口氣拿 30 分再磁吸 5 秒把商品全掃光！',
       recTag: '神級磁吸商品',
@@ -453,7 +453,7 @@ const CONFIG = {
       displayHeight: 78,
       textureKey: 'prod_whey_sparkling',
       imgPath: './assets/products/prod_whey_sparkling.png',
-      priceText: '參考價：一瓶 60 元（未開封常溫可放 6 個月）',
+      priceText: '參考價：一瓶 60 元',
       description: '台灣本土研發自製的乳清特色飲品，將製起司的新鮮乳清升級再利用，乳清含量達 80% 以上，透過活性酵母菌自然發酵出細緻微氣泡。',
       tip: '冰過喝起來酸甜清爽、免冷藏超適合當伴手禮！瓶底沉澱為自然現象，搖勻靜置再喝喔！',
       recTag: '小乳滴私心最愛',
@@ -698,8 +698,8 @@ const CONFIG = {
     {
       id: 'whey_fan',
       name: '乳清氣泡鐵粉',
-      conditionText: '單局收集 50 瓶以上乳清氣泡飲',
-      target: 50,
+      conditionText: '單局收集 30 瓶以上乳清氣泡飲',
+      target: 30,
       unit: '瓶',
       evaluate: (s) => (s.collectedMap.whey_sparkling || 0),
     },
@@ -4831,8 +4831,8 @@ class MilkdropGameScene extends Phaser.Scene {
     if (key === 'cowRush') {
       ringColor = 0xFF9447;
       SFX.powerup('cowRush');
-      UI.showPowerupBanner('狂牛無敵衝刺 ×2！障礙通通一撞飛天！', 'theme-cow');
-      this.spawnFloatingText(x, y - 24, '騎牛衝刺 ×2!', '#D9483B', 30);
+      UI.showPowerupBanner('騎著哞哞無敵衝刺 ×2！障礙通通一撞飛天！', 'theme-cow');
+      this.spawnFloatingText(x, y - 24, '騎哞哞衝刺 ×2!', '#D9483B', 30);
       this.spawnBurst(x, y, 0xFF9447, 16, true);
     } else if (key === 'glide') {
       ringColor = 0xFFE07D;
