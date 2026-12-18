@@ -7,7 +7,7 @@
 
 /* 掃碼存戰績：專屬手機版分享卡片頁面基準網址
    本機（127.0.0.1 / localhost / file://）自動指向公開 GitHub Pages，確保實體手機隨時可掃碼！ */
-const PUBLIC_SHARE_CARD_URL = 'https://rmpvu5487-lab.github.io/milkdrop-adventure/share.html';
+const PUBLIC_SHARE_CARD_URL = 'https://neonmiru.github.io/milkdrop-adventure/share.html';
 const SHARE_CARD_BASE_URL =
   /^https?:$/i.test(window.location.protocol) &&
   !/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(window.location.hostname)
