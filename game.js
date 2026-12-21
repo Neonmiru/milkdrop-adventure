@@ -2448,20 +2448,40 @@ const UI = {
       (CONFIG.shareQuotes && CONFIG.shareQuotes[report.rank.id]) ||
       '搶鮮動起來，收集四方濃醇香！';
 
-    // Compact params: share.html automatically maps rank code -> title, EN subtitle & stage quote!
+    const nickVal = report.playerName || '鮮奶大隊長';
+    const scoreVal = String(report.score || 0);
+    const distVal = String(report.distanceM || 0);
+    const rankVal = report.rank.code;
+    const cntVal = totalCount > top4.reduce((sum, [, c]) => sum + c, 0) ? String(totalCount) : '';
+    const skinVal = report.skinId === 'cow' ? 'cow' : '';
+    const qVal = Math.random() < 0.5 ? '1' : '2';
+
+    // Compact params: share.html automatically maps rank code -> title, EN subtitle, stage quote & sticker!
     const params = new URLSearchParams({
-      nick: report.playerName || '鮮奶大隊長',
-      score: String(report.score || 0),
-      dist: String(report.distanceM || 0),
-      rank: report.rank.code,
+      nick: nickVal,
+      score: scoreVal,
+      dist: distVal,
+      rank: rankVal,
       items: itemPairs,
     });
-    if (totalCount > top4.reduce((sum, [, c]) => sum + c, 0)) {
-      params.set('cnt', String(totalCount));
+    if (cntVal) params.set('cnt', cntVal);
+    if (skinVal) params.set('skin', skinVal);
+    params.set('q', qVal);
+
+    if (typeof window.makeShareSig === 'function') {
+      const sig = window.makeShareSig({
+        nick: nickVal,
+        score: scoreVal,
+        dist: distVal,
+        rank: rankVal,
+        items: itemPairs,
+        cnt: cntVal,
+        skin: skinVal,
+        q: qVal,
+      });
+      params.set('sig', sig);
     }
-    if (report.skinId === 'cow') {
-      params.set('skin', 'cow');
-    }
+
     const sep = base.includes('?') ? '&' : '?';
     return { url: `${base}${sep}${params.toString()}`, quote };
   },
