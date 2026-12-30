@@ -718,6 +718,63 @@
 
     .toast-note.show { opacity: 1; }
 
+    /* Mobile Long-Press Save Modal (for Messenger / LINE / iOS in-app browsers) */
+    .save-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 14, 10, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+    .save-sheet-backdrop.hidden { display: none !important; }
+    .save-sheet-panel {
+      width: min(390px, 94vw);
+      max-height: calc(100dvh - 28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 14px 16px;
+      border-radius: 20px;
+      background: #FFFDF7;
+      border: 2px solid #8B5A2B;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      overflow-y: auto;
+    }
+    .save-sheet-tip {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      color: #4A3728;
+      text-align: center;
+      text-wrap: balance;
+    }
+    .save-sheet-img {
+      width: 100%;
+      max-height: 68dvh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
+    .save-sheet-close {
+      min-height: 44px;
+      padding: 8px 28px;
+      border-radius: 999px;
+      border: 2px solid #8B5A2B;
+      background: #4A3728;
+      color: #FFFDF8;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     /* Dark Luxury Black-Gold Edition Enhancements (SSS) */
     body.theme-dark .zukan-card {
       filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.56)) drop-shadow(0 0 22px rgba(229, 190, 96, 0.14));
@@ -1015,6 +1072,14 @@
       <div class="action-hint">也可直接截圖分享到 IG 限動 ✦</div>
     </div>
   </main>
+
+  <div id="save-sheet-modal" class="save-sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="長按圖片儲存戰績卡">
+    <div class="save-sheet-panel">
+      <p class="save-sheet-tip">長按下方圖片即可儲存到手機相簿！</p>
+      <img id="save-sheet-img" class="save-sheet-img" src="" alt="小乳滴專屬戰績卡" />
+      <button type="button" id="btn-close-save-sheet" class="save-sheet-close">完成關閉</button>
+    </div>
+  </div>
 
   <div id="toast-note" class="toast-note" role="status" aria-live="polite"></div>
 
@@ -2259,6 +2324,18 @@
       renderDomCard(state);
 
       const dlBtn = document.getElementById('btn-download-card');
+      const saveModal = document.getElementById('save-sheet-modal');
+      const saveImg = document.getElementById('save-sheet-img');
+      const closeSaveBtn = document.getElementById('btn-close-save-sheet');
+      const isInAppOrMobile = /Line\/|FBAN|FBAV|Messenger|Instagram|iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+
+      if (closeSaveBtn && saveModal) {
+        closeSaveBtn.addEventListener('click', () => saveModal.classList.add('hidden'));
+        saveModal.addEventListener('click', (e) => {
+          if (e.target === saveModal) saveModal.classList.add('hidden');
+        });
+      }
+
       dlBtn.addEventListener('click', async () => {
         dlBtn.disabled = true;
         try {
@@ -2274,7 +2351,14 @@
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
-          showToast('已下載高畫質 9:16 專屬戰績卡！');
+
+          if (isInAppOrMobile && saveModal && saveImg) {
+            saveImg.src = dataUrl;
+            saveModal.classList.remove('hidden');
+            showToast('若未自動下載，可直接長按圖片儲存到相簿！');
+          } else {
+            showToast('已下載高畫質 9:16 專屬戰績卡！');
+          }
         } catch (err) {
           showToast('匯出失敗，請直接截圖收藏喔！');
         } finally {

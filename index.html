@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261216a" />
+  <link rel="stylesheet" href="./style.css?v=20261230d" />
 </head>
 <body class="stage-1">
   <!-- Full-bleed Game Shell -->
@@ -122,14 +122,7 @@
 
           <div class="hero-stage-center" id="home-char-touchzone" role="button" tabindex="0" aria-label="點擊切換角色">
             <div class="hero-mascot-stage">
-              <!-- Floating Zzz shown automatically after 6s idle -->
-              <div class="stage-zzz-layer" aria-hidden="true">
-                <span class="stage-zzz zzz-1">Z</span>
-                <span class="stage-zzz zzz-2">z</span>
-                <span class="stage-zzz zzz-3">z</span>
-              </div>
-
-              <!-- Protagonist Sprite (Awake Wave / 6s Idle Dozing) -->
+              <!-- Protagonist Sprite (Always Awake & Lively) -->
               <img id="home-char-img" src="./assets/sprites/player_normal_wave.png" alt="經典小乳滴" class="hero-mascot-img" />
 
               <!-- Subtle Elliptical Ground Cheese Podium -->
@@ -432,15 +425,15 @@
           </div>
         </header>
 
-        <!-- Zero-Scroll 2-Column Body for 1024×600 Touch Kiosk -->
-        <div class="report-body">
+        <!-- Zero-Scroll 2-Column Body for 1024×600 Touch Kiosk (Independently Scrollable on Mobile) -->
+        <div id="report-body" class="report-body">
           <!-- LEFT COLUMN: Always-Visible Core Score + Rank Cow + Progress -->
           <div class="report-col report-col-left">
             <!-- Core Score Card -->
             <div class="report-card score-hero-card">
               <div class="score-hero-top">
-                <div>
-                  <div class="card-micro-label">本局商品得分（<span id="report-player-name">鮮奶大隊長</span>）</div>
+                <div class="score-hero-head">
+                  <div class="card-micro-label">本局商品得分<span class="card-player-paren">（<span id="report-player-name">鮮奶大隊長</span>）</span></div>
                   <div class="score-hero-number-row">
                     <span id="report-score" class="score-hero-number">0</span>
                     <span class="score-hero-unit">分</span>
@@ -495,6 +488,12 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <!-- Portrait Mobile Scroll Hint (Shown only on Portrait Mobile before scrolling) -->
+          <div id="report-scroll-hint" class="report-scroll-hint" aria-hidden="true">
+            <span>往下滑看戰利品、推薦與成就</span>
+            <svg viewBox="0 0 24 24" class="scroll-hint-arrow"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
 
           <!-- RIGHT COLUMN: Clean Tabbed Panel (戰利品 / 牧場推薦 / 成就 / 高分榜) -->
@@ -588,10 +587,13 @@
             <span>回主畫面</span>
           </button>
           <button type="button" id="btn-report-share" class="btn-outline-subtle report-action-btn">
-            <svg class="ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <svg id="report-share-icon-qr" class="ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 14h3v3h-3zM14 18h3v3h-3zM18 18h3v3h-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
             </svg>
-            <span>掃碼存戰績</span>
+            <svg id="report-share-icon-save" class="ui-icon-sm hidden" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v11m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="report-share-label">掃碼存戰績</span>
           </button>
         </footer>
       </div>
@@ -619,7 +621,6 @@
 
         <p id="prod-modal-desc" class="prod-modal-desc"></p>
         <div class="prod-modal-tip-box">
-          <div class="prod-tip-label">小乳滴推薦吃法</div>
           <p id="prod-modal-tip"></p>
         </div>
         <p class="prod-legal-note">※ 實際售價、優惠與成分標示請以門市現場為準。</p>
@@ -678,14 +679,34 @@
       </div>
     </div>
 
+    <!-- ======================================================
+         9. MOBILE PORTRAIT ROTATE OVERLAY (僅手機觸控直向顯示・不影響凱比)
+         ====================================================== -->
+    <div id="orientation-guard" class="orientation-guard" role="dialog" aria-modal="true" aria-label="請將手機轉成橫向遊玩">
+      <div class="orientation-card">
+        <div class="orientation-visual" aria-hidden="true">
+          <img src="./assets/sprites/player_normal_wave.png" alt="" class="orientation-mascot" />
+          <svg class="orientation-phone-svg" viewBox="0 0 64 64">
+            <rect x="20" y="10" width="24" height="40" rx="5" fill="#FFFDF7" stroke="#8B5A2B" stroke-width="3" />
+            <circle cx="32" cy="44" r="2.2" fill="#8B5A2B" />
+            <path d="M52 24a18 18 0 0 0-8-12" fill="none" stroke="#EE8324" stroke-width="3" stroke-linecap="round" />
+            <path d="M54 18l-2 7-7-2" fill="none" stroke="#EE8324" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2 class="orientation-title">請將手機轉成橫向遊玩</h2>
+        <p class="orientation-sub">橫向視野最寬廣，跑酷收集四方鮮乳更順手！</p>
+        <p class="orientation-hint">若無法旋轉，請關閉螢幕旋轉鎖定或以 Chrome / Safari 開啟</p>
+      </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast-box" class="toast-box hidden" role="status" aria-live="polite"></div>
   </div>
 
   <!-- Phaser 3 CDN + Offline QR Encoder + Shared Share Checksum -->
   <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
-  <script src="./qrcode.min.js?v=20261221a"></script>
-  <script src="./share-sig.js?v=20261221a"></script>
-  <script src="./game.js?v=20261221a"></script>
+  <script src="./qrcode.min.js?v=20261230a"></script>
+  <script src="./share-sig.js?v=20261230a"></script>
+  <script src="./game.js?v=20261230e"></script>
 </body>
 </html>

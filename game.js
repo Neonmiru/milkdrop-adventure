@@ -190,9 +190,7 @@ const CONFIG = {
       id: 'normal',
       name: '經典小乳滴',
       previewPath: './assets/sprites/player_normal_wave.png',
-      sleepPath: './assets/sprites/player_normal_sleep.png',
       avatarPath: './assets/sprites/player_normal_wave.png',
-      isCowSleep: false,
       idleKey: 'player_normal_idle',
       runKey: 'player_normal_run',
       isSpritesheet: true,
@@ -205,9 +203,7 @@ const CONFIG = {
       id: 'cow',
       name: '乳牛裝小乳滴',
       previewPath: './assets/sprites/player_cow.png?v=20261213f',
-      sleepPath: './assets/sprites/player_cow.png?v=20261213f',
       avatarPath: './assets/sprites/player_cow.png?v=20261213f',
-      isCowSleep: true,
       idleKey: 'player_cow',
       runKey: 'player_cow_run',
       isSpritesheet: true,
@@ -369,8 +365,8 @@ const CONFIG = {
       textureKey: 'powerup_yogurt',
       imgPath: './assets/sprites/powerup_yogurt.png',
       priceText: '參考價：大罐 250 元 / 小罐 160 元',
-      description: '四方鮮乳無加糖優等生優格，以自家牧場鮮乳發酵製成，綿密微酸清爽順口；在遊戲中同時啟動 5 秒鮮乳磁場並直接獲得 30 分！',
-      tip: '看到空中發光的優等生優格一定要跳起來抓，一口氣拿 30 分再磁吸 5 秒把商品全掃光！',
+      description: '無加糖加水與膠體，8 種克菲爾菌共生發酵、銀髮友善認證',
+      tip: '厚實滑順像希臘優格，微酸回甘超耐吃！拌點水果或淋上果醬，口感層次更豐富！',
       recTag: '神級磁吸商品',
       recHeadline: '你抓到了超稀有的「優等生優格」！',
       recQuote: '優等生無加糖優格不只在遊戲裡幫你磁吸商品 5 秒還狂加 30 分，在四方鮮乳酪故事館門市也是人氣必買的清爽原味優格喔！',
@@ -386,8 +382,8 @@ const CONFIG = {
       textureKey: 'prod_whole_milk',
       imgPath: './assets/products/prod_whole_milk.png',
       priceText: '參考價：大瓶 107 元 / 小瓶 35 元',
-      description: '100% 四方自有牧場生乳、成分無調整且不稀釋，採 HTST 溫和殺菌留住自然乳香，乳脂肪達 3.7% 以上，香醇順口。',
-      tip: '單喝品嚐最純粹的牧場乳香，早餐拿來搭配咖啡拿鐵或麥片都超對味！',
+      description: '100% 自有牧場生乳無調整，乳脂達 3.7% 以上',
+      tip: '溫和殺菌留住自然甜香！口感醇厚滑順，單喝細品或沖進咖啡都特別香濃！',
       recTag: '招牌鮮乳控必看',
       recHeadline: '你超愛「四方全脂鮮乳」！',
       recQuote: '這局收了好多全脂鮮乳耶！四方全脂鮮乳是 100% 自有牧場生乳、HTST 溫和殺菌不調整，來到鮮乳酪故事館一定要喝這瓶招牌原味乳香，交給小乳滴，沒問題滴！',
@@ -403,8 +399,8 @@ const CONFIG = {
       textureKey: 'prod_lowfat_milk',
       imgPath: './assets/products/prod_lowfat_milk.png',
       priceText: '參考價：大瓶 105 元 / 小瓶 35 元',
-      description: '以 100% 自家生乳離心脫脂而成，絕不加水稀釋，同樣採 HTST 殺菌，乳脂肪降至 0.5～1.5%，呈現輕盈清爽的鮮乳風味。',
-      tip: '喜歡清爽無負擔奶香的朋友，冰冰涼涼直接喝或配輕食早餐嘟嘟好！',
+      description: '100% 生乳離心脫脂不加水，乳脂 0.5–1.5%',
+      tip: '保留鮮乳自然甜香，口感卻更輕盈清爽！滑順沒負擔，搭早餐輕食剛剛好！',
       recTag: '清爽奶香派推薦',
       recHeadline: '你收集了滿滿「低脂鮮乳」！',
       recQuote: '想喝 100% 生乳鮮奶又喜歡輕盈口感，選四方低脂鮮乳就對了！離心脫脂絕不加水稀釋，逛故事館順手帶一瓶，清爽又順口喔！',
@@ -420,8 +416,8 @@ const CONFIG = {
       textureKey: 'prod_choco_milk',
       imgPath: './assets/products/prod_choco_milk.png',
       priceText: '參考價：大瓶 105 元 / 小瓶 35 元',
-      description: '生乳含量高達 60% 以上，嚴選義大利進口 70% 黑巧克力原豆製作，不添加人工色素與香料，喝得出真實可可微苦與厚實奶香。',
-      tip: '巧克力控午後點心首選，順口不死甜，大人小孩都會一喝愛上！',
+      description: '生乳 60% 以上，嚴選義大利 70% 黑巧克力原豆',
+      tip: '真實可可的濃醇微苦融進厚實奶香！順口不死甜，冰涼喝起來特別有質感！',
       recTag: '巧克力控必喝',
       recHeadline: '你根本是「巧克力牛奶」大粉絲！',
       recQuote: '眼尖抓到這麼多瓶巧克力牛奶！我們嚴選義大利 70% 黑巧克力原豆加上超過 60% 生乳，濃醇微苦完全不死甜，來故事館現場一定要喝一瓶！',
@@ -437,8 +433,8 @@ const CONFIG = {
       textureKey: 'prod_malt_milk',
       imgPath: './assets/products/prod_malt_milk.png',
       priceText: '參考價：大瓶 105 元 / 小瓶 35 元',
-      description: '生乳含量高達 60% 以上，以自家鮮乳搭配麥芽精粉、自產鮮奶油與微鹽調和，無色素與防腐劑，充滿懷舊穀物麥芽香氣。',
-      tip: '早餐或下午茶配烤吐司一起享用，濃郁滑順的復古麥芽奶香超療癒！',
+      description: '生乳 60% 以上，自家鮮乳調和麥芽，無色素防腐劑',
+      tip: '濃郁滑順的懷舊穀物香氣！溫潤不死甜，早餐或下午茶配烤吐司特別療癒！',
       recTag: '懷舊麥香推薦',
       recHeadline: '你超偏愛「懷舊麥芽牛奶」！',
       recQuote: '看來你很懂懷舊穀物麥香的魅力喔！四方麥芽牛奶生乳含量超過 60%，搭配自產鮮奶油調和出滑順濃香，來故事館帶大瓶全家一起分享吧！',
@@ -454,8 +450,8 @@ const CONFIG = {
       textureKey: 'prod_whey_sparkling',
       imgPath: './assets/products/prod_whey_sparkling.png',
       priceText: '參考價：一瓶 60 元',
-      description: '台灣本土研發自製的乳清特色飲品，將製起司的新鮮乳清升級再利用，乳清含量達 80% 以上，透過活性酵母菌自然發酵出細緻微氣泡。',
-      tip: '冰過喝起來酸甜清爽、免冷藏超適合當伴手禮！瓶底沉澱為自然現象，搖勻靜置再喝喔！',
+      description: '乳清含量 80% 以上，活性酵母菌自然發酵微氣泡',
+      tip: '冰鎮後酸甜細緻超清爽解膩！小乳滴私心最愛，喝前輕搖靜置風味更好！',
       recTag: '小乳滴私心最愛',
       recHeadline: '同好認證！這瓶「乳清氣泡飲」也是小乳滴的最愛！',
       recQuote: '哇！你收集了超多瓶新鮮乳清氣泡飲！這瓶可是小乳滴的最愛，乳清含量超過 80%、自然微氣泡冰過喝超清爽、夯爆了！常溫好攜帶，快到故事館帶幾手回家！',
@@ -471,8 +467,8 @@ const CONFIG = {
       textureKey: 'prod_gouda_balls',
       imgPath: './assets/products/prod_gouda_balls.png',
       priceText: '參考價：單包 50 元 / 十包組合特價 465 元',
-      description: '榮獲 2025 年新味食潮獎！以 100% 天然熟成高達起司採非油炸真空乾燥技術製成，原汁原味保留濃郁熟成奶香與酥脆口感。',
-      tip: '常溫保存 12 個月超方便，辦公室解饞、追劇點心或送禮都超涮嘴！',
+      description: '天然起司非油炸真空乾燥，2025 新味食潮獎',
+      tip: '熟成奶油鹹香在嘴裡卡滋爆開！追劇或配冰涼乳清氣泡飲，越嚼越香停不下來！',
       recTag: '新味食潮獎熱銷伴手禮',
       recHeadline: '你把「高達脆球」掃光啦！',
       recQuote: '懂吃喔！高達脆球榮獲 2025 年新味食潮獎，100% 天然起司非油炸真空乾燥，咬下去喀滋酥脆、濃郁起司香在館內真的夯爆了，免冷藏伴手禮首選！',
@@ -488,8 +484,8 @@ const CONFIG = {
       textureKey: 'prod_mozza_balls',
       imgPath: './assets/products/prod_mozza_balls.png',
       priceText: '參考價：單包 50 元 / 十包組合特價 465 元',
-      description: '榮獲 2025 年新味食潮獎！選用四方自製天然莫札瑞拉起司非油炸真空乾燥製成，帶有淡雅清新鹹香，每一口都酥脆卡滋。',
-      tip: '單吃越嚼越香，也可以跟高達脆球湊十包組合，兩種天然起司一次滿足！',
+      description: '100% 天然莫札起司，非油炸真空乾燥',
+      tip: '淡雅起司鹹香越嚼越迷人！酥脆輕盈不膩口，和高達湊十包組兩種口感一次滿足！',
       recTag: '涮嘴起司零嘴推薦',
       recHeadline: '你是「莫札脆球」頭號粉絲！',
       recQuote: '莫札脆球淡雅鹹香又卡滋酥脆，100% 天然起司非油炸製成，小乳滴最推跟高達脆球一起帶回家，金價喔依西！免冷藏送禮超方便！',
@@ -505,8 +501,8 @@ const CONFIG = {
       textureKey: 'prod_milk_crackers',
       imgPath: './assets/products/prod_milk_crackers.png',
       priceText: '參考價：一盒 90 元（內含 8 包獨立小包裝）',
-      description: '以四方鮮乳、自產天然鮮奶油與優質小麥烘焙而成，口感酥脆溫和奶香四溢，獨立八小包裝不怕受潮，隨時隨地好分享。',
-      tip: '除了單吃品嚐溫潤奶香，拿來搭配四方起司或季節果醬簡直是頂配下午茶！',
+      description: '自家鮮乳與鮮奶油烘焙，獨立 8 小包不怕受潮',
+      tip: '酥脆咬下滿口溫和香氣，一片接一片停不下來！搭果醬或沾巧克力冰也很對味！',
       recTag: '經典常溫伴手禮',
       recHeadline: '你收穫了滿滿「四方牛奶餅乾」！',
       recQuote: '常溫熱銷伴手禮首推牛奶餅乾！用四方鮮乳和自產天然鮮奶油烘焙，1 盒 8 包獨立包裝不怕受潮，來故事館搭配天然起司或果醬一起逛最對味！',
@@ -522,8 +518,8 @@ const CONFIG = {
       textureKey: 'prod_milk_popsicle',
       imgPath: './assets/products/prod_milk_popsicle.png',
       priceText: '參考價：單支 30 元 / 20 入家庭盒 600 元',
-      description: '成分單純、以四方自有牧場鮮乳製成的原味鮮奶冰棒，不加繁複人工香料，咬下去滿口清涼自然乳香。',
-      tip: '逛完鮮乳酪故事館來一支原味鮮奶冰棒，清甜消暑、大人小孩都愛！',
+      description: '自產鮮乳製成，純粹無負擔的消暑冰品',
+      tip: '逛完故事館來一支超對味！清甜牧場乳香在嘴裡化開，冰涼沁心一秒趕走熱氣！',
       recTag: '清涼奶香冰品',
       recHeadline: '你超愛冰涼「四方鮮奶冰棒」！',
       recQuote: '太陽大大的牧場最適合來一支四方鮮奶冰棒啦！成分單純、自然乳香不甜膩，來故事館門市馬上就能清涼開吃！',
@@ -539,8 +535,8 @@ const CONFIG = {
       textureKey: 'prod_milk_pudding_orig',
       imgPath: './assets/products/prod_milk_pudding_orig.png',
       priceText: '參考價：單個 45 元 / 3 入組 120 元',
-      description: '以 100% 四方鮮乳細火慢凝製成的原味奶酪，口感細緻滑嫩、入口即化，散發溫潤醇厚的純粹鮮奶香氣。',
-      tip: '冰冰涼涼直接挖著吃最能感受滑嫩奶香，也能搭一點果醬變身午茶甜點！',
+      description: '急速冰鎮低卡輕甜點，無額外脂肪、香料與色素',
+      tip: '柔嫩細滑、入口滿嘴都是純粹奶香！冰涼享用或淋一點果醬，午後清爽沒負擔！',
       recTag: '人氣滑嫩甜點',
       recHeadline: '你收集了滿滿「原味奶酪」！',
       recQuote: '100% 四方鮮乳做成的原味奶酪滑嫩到入口即化！來故事館逛一圈順手帶一組 3 入回家，當飯後點心超幸福！',
@@ -556,8 +552,8 @@ const CONFIG = {
       textureKey: 'prod_milk_pudding_choco',
       imgPath: './assets/products/prod_milk_pudding_choco.png',
       priceText: '參考價：單個 45 元 / 3 入組 120 元',
-      description: '嚴選四方鮮乳融合香濃可可粉製成，滑順綿密的奶酪中帶出迷人可可韻味，香甜順口不膩人。',
-      tip: '推薦和原味奶酪一起帶，一口純粹奶香、一口濃郁可可雙重滿足！',
+      description: '有機可可粉製作，低卡輕盈、無香料色素',
+      tip: '香醇柔嫩、微甜不膩口！跟原味一起帶，一口純粹奶香、一口濃郁可可雙重滿足！',
       recTag: '可可控必吃甜點',
       recHeadline: '你是「巧克力奶酪」甜點達人！',
       recQuote: '濃郁可可配上滑嫩奶酪真的超犯規！來故事館點心櫃記得挑幾杯巧克力奶酪，下午茶直接升級！',
@@ -573,8 +569,8 @@ const CONFIG = {
       textureKey: 'prod_milk_toast',
       imgPath: './assets/products/prod_milk_toast.png',
       priceText: '參考價：切片 95 元 / 未切 100 元',
-      description: '100% 以四方鮮乳取代水，嚴選日本麵粉、自產鮮奶油與天然酵母發酵烘焙，無添加色素香精，口感綿密濕潤 Q 彈。',
-      tip: '急速冷凍鎖住剛出爐的鮮奶風味，退冰即食或微烤抹奶油都超香！',
+      description: '日本霓虹麵粉搭自家鮮乳，不加水急速冷凍',
+      tip: '咬下鬆軟綿密、奶香自然散開！退冰就很柔軟，微烤到邊緣微酥更是迷人！',
       recTag: '早餐人氣王',
       recHeadline: '你把香噴噴「鮮奶吐司」抱回家啦！',
       recQuote: '這條鮮奶吐司 100% 用鮮奶取代水、搭自產鮮奶油烘焙，退冰吃就濕潤 Q 彈，配四方鮮乳當早餐根本絕配！',
@@ -590,8 +586,8 @@ const CONFIG = {
       textureKey: 'prod_icecream_honey',
       imgPath: './assets/products/prod_icecream_honey.png',
       priceText: '參考價：小盒 60 元 / 大盒 300 元',
-      description: '以四方鮮乳搭配自然蜂蜜調和而成的經典原味牛奶冰淇淋，無香料、無色素、無防腐劑，呈現溫柔淡雅的蜜奶清香。',
-      tip: '稍微回溫 2 分鐘再挖，綿密香滑的鮮乳與蜂蜜香氣會在口中慢慢化開！',
+      description: '義式半手工製作，自家鮮乳揉合台灣龍眼蜜',
+      tip: '淡雅花香交織醇厚乳香，綿密不甜膩！微回溫兩分鐘，在嘴裡慢慢化開超享受！',
       recTag: '經典人氣冰品',
       recHeadline: '你超懂吃「原味冰淇淋」！',
       recQuote: '無香料、無色素、無防腐劑的四方原味冰淇淋，吃得到真實鮮奶與淡雅花蜜香，逛完故事館一定要來一小杯！',
@@ -607,8 +603,8 @@ const CONFIG = {
       textureKey: 'prod_icecream_choco',
       imgPath: './assets/products/prod_icecream_choco.png',
       priceText: '參考價：小盒 60 元 / 大盒 300 元',
-      description: '融合香醇四方鮮乳與濃郁可可製作，堅持無香料、無色素、無防腐劑，每一口都是紮實濃滑的大人系巧克力乳香。',
-      tip: '配上一片四方牛奶餅乾一起沾著吃，瞬間變身故事館隱藏版聖代！',
+      description: '自家鮮乳搭黑巧克力原豆，義式半手工製作',
+      tip: '濃厚微苦的可可韻味搭上綿密乳香！配一片牛奶餅乾沾著吃，秒變隱藏版聖代！',
       recTag: '濃郁可可冰品',
       recHeadline: '你把「巧克力冰淇淋」通通收藏啦！',
       recQuote: '濃醇巧克力加上四方鮮乳的綿密口感真的超療癒，無添加配方吃起來更安心，來門市冰櫃千萬別錯過！',
@@ -624,8 +620,8 @@ const CONFIG = {
       textureKey: 'prod_icecream_strawberry',
       imgPath: './assets/products/prod_icecream_strawberry.png',
       priceText: '參考價：小盒 80 元 / 大盒 480 元',
-      description: '四方鮮乳「鮮採日記」系列草莓冰淇淋，將香甜草莓果韻拌入自家牧場鮮乳，酸甜果香與濃醇奶香完美交織。',
-      tip: '粉嫩酸甜的滋味最受大小朋友歡迎，是故事館打卡必吃人氣口味！',
+      description: '大湖酒莊聯名製作，義式鮮乳冰淇淋',
+      tip: '季節限定的粉嫩夢幻款！新鮮草莓果香融進醇厚鮮乳，微融一口酸甜超幸福！',
       recTag: '鮮採果香必吃',
       recHeadline: '你收集了滿滿「草莓冰淇淋」！',
       recQuote: '酸酸甜甜的鮮採日記草莓冰淇淋配上四方濃郁鮮奶，吃一口就有滿滿幸福感，逛故事館一定要犒賞自己一杯！',
@@ -641,8 +637,8 @@ const CONFIG = {
       textureKey: 'prod_icecream_saltkoji',
       imgPath: './assets/products/prod_icecream_saltkoji.png',
       priceText: '參考價：小盒 60 元',
-      description: '特別選用台鹽生技鹽麴融合四方鮮乳製成，無香料、無色素、無防腐劑，微鹹回甘宛如海鹽焦糖般提出多層次濃郁奶香。',
-      tip: '吃過一次就會驚豔的特色口味，微鹹不膩、尾韻乳香特別迷人！',
+      description: '義式工法融入米發酵鹽麴，四方大人系冰品',
+      tip: '溫潤微鹹襯出鮮乳甘甜，尾韻特別迷人！清爽不膩的層次感，吃過一次就難忘！',
       recTag: '行家限定口味',
       recHeadline: '內行喔！你超愛「鹽麴冰淇淋」！',
       recQuote: '鹽麴與四方鮮乳激盪出微鹹回甘的層次奶香，就像大人系海鹽焦糖一樣迷人，來故事館一定要嚐嚐看這款招牌特色冰！',
@@ -658,8 +654,8 @@ const CONFIG = {
       textureKey: 'prod_whey_kefir',
       imgPath: './assets/products/prod_whey_kefir.png',
       priceText: '參考價：大瓶 120 元 / 小瓶 40 元',
-      description: '四方鮮乳 Kefir 乳清優酪乳，結合新鮮鮮乳與起司乳清自然發酵而成，口感輕盈微酸、順口好喝，散發清新的發酵乳香。',
-      tip: '冰涼搖勻後直接飲用，清爽微酸的風味很適合早餐或餐後搭配享用！',
+      description: '新鮮乳清與克菲爾菌發酵，無色素香料防腐劑',
+      tip: '微甜清爽、滑順完全不黏膩！冰冰喝輕盈解膩，怕無糖偏酸的話超推這款！',
       recTag: '清爽發酵乳首選',
       recHeadline: '你收穫了超多瓶「乳清優酪乳」！',
       recQuote: '清爽順口的 Kefir 乳清優酪乳喝起來微酸完全不厚重，來到四方鮮乳酪故事館記得順手帶一瓶回家細細品嚐！',
@@ -1465,74 +1461,65 @@ const UI = {
     }
   },
 
-  /* 首頁 6 秒無操作進入打瞌睡微互動（滑鼠移動、點擊、鍵盤或切換角色立刻醒來） */
-  TITLE_DOZE_DELAY_MS: 6000,
-  titleDozeTimerId: null,
-  isTitleDozing: false,
-  lastPointerMoveWakeMs: 0,
-
-  armTitleDoze() {
-    this.clearTitleDoze();
-    if (!APP.scene || APP.scene.state !== 'title') return;
-    this.titleDozeTimerId = setTimeout(() => {
-      if (!APP.scene || APP.scene.state !== 'title') return;
-      // Don't doze while a modal (Tips / High Score Board) is open
-      const modalOpen =
-        !this.els.modalTips.classList.contains('hidden') ||
-        !this.els.modalBoard.classList.contains('hidden');
-      if (modalOpen) {
-        this.armTitleDoze();
-        return;
-      }
-      this.enterTitleDoze();
-    }, this.TITLE_DOZE_DELAY_MS);
+  /* 判斷是否為手機小螢幕／觸控裝置（排除凱比 1024×600 機台與桌機） */
+  isMobilePhoneMode() {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('mode') === 'kiosk' || qs.get('kiosk') === '1') return false;
+      if (qs.get('mode') === 'mobile') return true;
+    } catch (e) {
+      // ignore
+    }
+    const minSide = Math.min(window.innerWidth, window.innerHeight);
+    const isCoarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|Line\/|FBAN|FBAV|Messenger/i.test(
+      navigator.userAgent || ''
+    );
+    // 凱比機器人為 1024x600（短邊 600px）；手機短邊通常 <= 520px
+    return (isCoarse || isMobileUA) && minSide <= 520;
   },
 
-  clearTitleDoze() {
-    if (this.titleDozeTimerId) {
-      clearTimeout(this.titleDozeTimerId);
-      this.titleDozeTimerId = null;
-    }
+  /* 同步結算頁分享按鈕文案：手機端顯示「儲存戰績卡」、凱比機台維持「掃碼存戰績」 */
+  syncReportShareButtonMode() {
+    const isPhone = this.isMobilePhoneMode();
+    const labelEl = document.getElementById('report-share-label');
+    const qrIcon = document.getElementById('report-share-icon-qr');
+    const saveIcon = document.getElementById('report-share-icon-save');
+    if (labelEl) labelEl.textContent = isPhone ? '儲存戰績卡' : '掃碼存戰績';
+    if (qrIcon) qrIcon.classList.toggle('hidden', isPhone);
+    if (saveIcon) saveIcon.classList.toggle('hidden', !isPhone);
   },
 
-  enterTitleDoze() {
-    if (this.isTitleDozing) return;
-    this.isTitleDozing = true;
-    const ch = getCharacterById(APP.selectedSkin);
-    if (this.els.homeCharCarousel) {
-      this.els.homeCharCarousel.classList.add('is-dozing');
-      this.els.homeCharCarousel.classList.toggle('is-cow-dozing', !!ch.isCowSleep);
-    }
-    if (this.els.homeCharImg) {
-      this.els.homeCharImg.src = ch.sleepPath || ch.previewPath;
-    }
-  },
-
-  wakeTitleMascot(rearm = true) {
-    if (this.isTitleDozing) {
-      this.isTitleDozing = false;
-      const ch = getCharacterById(APP.selectedSkin);
-      if (this.els.homeCharCarousel) {
-        this.els.homeCharCarousel.classList.remove('is-dozing', 'is-cow-dozing');
+  /* 監聽手機直向遮罩：遊戲中自動暫停、轉回橫向後自動隱藏並恢復遊玩（不影響凱比） */
+  setupOrientationGuard() {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(pointer: coarse) and (orientation: portrait)');
+    const applyGuard = () => {
+      this.syncReportShareButtonMode();
+      const isPortraitPhone = mq.matches;
+      const isGameOverOpen = document.body.classList.contains('gameover-open');
+      if (!APP.scene) return;
+      if (isPortraitPhone && !isGameOverOpen) {
+        if (APP.scene.state === 'playing') {
+          APP.scene.togglePause(true, { byPortrait: true });
+        }
+      } else if (!isPortraitPhone && APP.scene.pausedByPortrait) {
+        APP.scene.togglePause(false, { byPortrait: true });
       }
-      if (this.els.homeCharImg) {
-        this.els.homeCharImg.src = ch.previewPath;
-      }
+    };
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', applyGuard);
+    } else if (typeof mq.addListener === 'function') {
+      mq.addListener(applyGuard);
     }
-    if (rearm && APP.scene && APP.scene.state === 'title') {
-      this.armTitleDoze();
-    } else if (!rearm) {
-      this.clearTitleDoze();
-    }
+    window.addEventListener('resize', applyGuard, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(applyGuard, 120), { passive: true });
+    applyGuard();
   },
 
   /* 首頁左右選角同步 */
   syncHomeCharacterCarousel(animateSwitch = false) {
     const ch = getCharacterById(APP.selectedSkin);
-    if (this.els.homeCharCarousel) {
-      this.els.homeCharCarousel.classList.remove('is-dozing', 'is-cow-dozing');
-    }
-    this.isTitleDozing = false;
     this.els.homeCharImg.src = ch.previewPath;
     this.els.homeCharImg.alt = ch.name;
     this.els.homeCharName.textContent = ch.name;
@@ -1565,7 +1552,6 @@ const UI = {
       // ignore
     }
     this.syncHomeCharacterCarousel(true);
-    this.armTitleDoze();
     SFX.click();
     if (APP.scene) {
       APP.scene.applyPlayerSkin(APP.selectedSkin);
@@ -1573,23 +1559,28 @@ const UI = {
   },
 
   bindEvents() {
-    // Any interaction on Title resets the 90s shared-device handover timer & wakes the 6s idle mascot
+    // Any interaction on Title resets the 90s shared-device handover timer
     ['pointerdown', 'keydown', 'input'].forEach((ev) => {
       window.addEventListener(ev, () => {
         if (APP.scene && APP.scene.state === 'title') {
           this.armIdleReset();
-          this.wakeTitleMascot(true);
         }
       }, { passive: true });
     });
 
-    window.addEventListener('pointermove', () => {
-      if (!APP.scene || APP.scene.state !== 'title') return;
-      const now = performance.now();
-      if (now - this.lastPointerMoveWakeMs < 150) return;
-      this.lastPointerMoveWakeMs = now;
-      this.wakeTitleMascot(true);
-    }, { passive: true });
+    // Mobile portrait scroll hint fade-out once scrolled inside Game Over report
+    const reportBodyEl = document.getElementById('report-body');
+    const scrollHintEl = document.getElementById('report-scroll-hint');
+    if (reportBodyEl && scrollHintEl) {
+      reportBodyEl.addEventListener('scroll', () => {
+        if (reportBodyEl.scrollTop > 24) {
+          scrollHintEl.classList.add('is-scrolled');
+        }
+      }, { passive: true });
+    }
+
+    // Mobile orientation auto-pause & share-button mode sync
+    this.setupOrientationGuard();
 
     // Sound toggle buttons across Title, HUD, and Report
     document.querySelectorAll('.js-sound-toggle').forEach((btn) => {
@@ -1752,7 +1743,11 @@ const UI = {
 
     document.getElementById('btn-report-share').addEventListener('click', () => {
       SFX.click();
-      this.openQrShareModal();
+      if (this.isMobilePhoneMode()) {
+        this.openDirectShareCard();
+      } else {
+        this.openQrShareModal();
+      }
     });
 
     // Generic modal close triggers
@@ -1895,11 +1890,22 @@ const UI = {
   openModal(id) {
     const el = document.getElementById(id);
     if (el) el.classList.remove('hidden');
+    if (id === 'modal-gameover') {
+      document.body.classList.add('gameover-open');
+      this.syncReportShareButtonMode();
+      const bodyEl = document.getElementById('report-body');
+      const hintEl = document.getElementById('report-scroll-hint');
+      if (bodyEl) bodyEl.scrollTop = 0;
+      if (hintEl) hintEl.classList.remove('is-scrolled');
+    }
   },
 
   closeModal(id) {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
+    if (id === 'modal-gameover') {
+      document.body.classList.remove('gameover-open');
+    }
   },
 
   closeAllModals() {
@@ -1930,12 +1936,10 @@ const UI = {
     this.syncHomeCharacterCarousel();
     this.syncSoundIcons();
     this.armIdleReset();
-    this.wakeTitleMascot(true);
   },
 
   showHud() {
     this.clearIdleReset();
-    this.wakeTitleMascot(false);
     this.closeAllModals();
     this.els.screenTitle.classList.add('hidden');
     this.els.screenHud.classList.remove('hidden');
@@ -2408,7 +2412,7 @@ const UI = {
         CONFIG.products.find((p) => p.id === ch.signatureProductId) || CONFIG.products[0];
       this.els.storyRecTag.textContent = `${ch.name}私心推薦`;
       this.els.storyRecHeadline.textContent = `必嚐四方「${sigProd.name}」`;
-      this.els.storyRecBody.textContent = `${sigProd.description} ${sigProd.tip}`;
+      this.els.storyRecBody.textContent = `${sigProd.description}。${sigProd.tip}`;
       return;
     }
 
@@ -2417,9 +2421,9 @@ const UI = {
     this.els.storyRecTag.textContent = `小乳滴推薦・${top.recTag}`;
     this.els.storyRecHeadline.textContent = top.recHeadline;
 
-    let body = `${top.description}`;
+    let body = `${top.description}。${top.tip}`;
     if (second) {
-      body += ` 搭配你也很愛的「${second.name}」一起帶回家最對味！`;
+      body += ` 也可以和「${second.name}」一起帶回家！`;
     }
     this.els.storyRecBody.textContent = body;
   },
@@ -2484,6 +2488,22 @@ const UI = {
 
     const sep = base.includes('?') ? '&' : '?';
     return { url: `${base}${sep}${params.toString()}`, quote };
+  },
+
+  openDirectShareCard() {
+    const r = APP.lastReport;
+    if (!r) return;
+    const { url } = this.buildShareCardUrl(r);
+    try {
+      sessionStorage.setItem('milkdrop_mobile_save_hint', '1');
+    } catch (e) {
+      // ignore
+    }
+    // Mobile phones (including Messenger / LINE in-app browsers): open signed share card directly
+    const popup = window.open(url, '_blank', 'noopener');
+    if (!popup) {
+      window.location.href = url;
+    }
   },
 
   openQrShareModal() {
@@ -2559,13 +2579,12 @@ class MilkdropGameScene extends Phaser.Scene {
       this.load.image(st.bgKey, st.bgPath);
     });
 
-    // Player sprites (including sleeping standby + cow-costume run/ride/glide sprites!)
+    // Player sprites (cow-costume run/ride/glide + classic sprites)
     this.load.spritesheet('player_normal_run', './assets/sprites/player_normal_run.png', {
       frameWidth: 200,
       frameHeight: 200,
     });
     this.load.image('player_normal_idle', './assets/sprites/player_normal_idle.png');
-    this.load.image('player_normal_sleep', './assets/sprites/player_normal_sleep.png');
     this.load.image('player_cow', './assets/sprites/player_cow.png?v=20261213f');
     this.load.spritesheet('player_cow_run', './assets/sprites/player_cow_run_sheet.png?v=20261216a', {
       frameWidth: 220,
@@ -2664,25 +2683,7 @@ class MilkdropGameScene extends Phaser.Scene {
     }
 
     this.player = this.add.sprite(200, 600, 'player_normal_idle').setOrigin(0.5, 1).setDepth(20);
-
-    // Floating Zzz bubbles for Title sleeping standby screen
-    this.sleepZzzList = [];
-    const zLabels = ['z', 'Z', 'Z'];
-    for (let i = 0; i < zLabels.length; i++) {
-      const zt = this.add
-        .text(200, 520, zLabels[i], {
-          fontFamily: 'Fredoka, Noto Sans TC, sans-serif',
-          fontSize: `${20 + i * 7}px`,
-          fontStyle: 'bold',
-          color: '#FFFDF5',
-          stroke: '#52341D',
-          strokeThickness: 5,
-        })
-        .setOrigin(0.5)
-        .setDepth(24)
-        .setVisible(false);
-      this.sleepZzzList.push({ obj: zt, phase: i * (1 / 3) });
-    }
+    this.pausedByPortrait = false;
 
     // Friendly Obstacle Telegraphing Badge (right-edge gentle warning before hay/tractor arrives)
     this.warnBadge = this.add.image(960, 560, 'fx_warn_badge').setDepth(29).setVisible(false);
@@ -2712,13 +2713,13 @@ class MilkdropGameScene extends Phaser.Scene {
     this.updateViewportLayout();
     this.scale.on('resize', () => this.updateViewportLayout());
 
-    // Keep Phaser canvas buffer 1:1 with real mobile viewport (prevents aspect squash on URL-bar/orientation changes)
+    // Keep full-bleed Phaser canvas synced 1:1 with real viewport (handles Messenger/LINE toolbar & orientation changes)
     const syncCanvasToShell = () => {
       const root = document.getElementById('phaser-root');
       if (!root || !this.scale) return;
       const rect = root.getBoundingClientRect();
       const rw = Math.max(320, Math.round(rect.width));
-      const rh = Math.max(320, Math.round(rect.height));
+      const rh = Math.max(240, Math.round(rect.height));
       if (Math.abs(this.scale.width - rw) > 1 || Math.abs(this.scale.height - rh) > 1) {
         this.scale.resize(rw, rh);
       }
@@ -2728,6 +2729,7 @@ class MilkdropGameScene extends Phaser.Scene {
       syncCanvasToShell();
       setTimeout(syncCanvasToShell, 160);
     };
+    window.addEventListener('resize', this._onMobileViewportResize, { passive: true });
     window.addEventListener('orientationchange', this._onMobileViewportResize, { passive: true });
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', this._onMobileViewportResize, { passive: true });
@@ -3254,7 +3256,6 @@ class MilkdropGameScene extends Phaser.Scene {
     };
 
     ensureFallbackCircle('player_normal_idle', '#FFF5CC', '乳滴');
-    ensureFallbackCircle('player_normal_sleep', '#FFF5CC', '睡覺');
     ensureFallbackCircle('player_cow', '#FFFFFF', '牛裝');
     ensureFallbackCircle('player_cow_run', '#FFFFFF', '牛跑');
     ensureFallbackCircle('player_ride_cow', '#FFE08A', '騎牛');
@@ -3294,17 +3295,15 @@ class MilkdropGameScene extends Phaser.Scene {
   }
 
   /* --------------------------------------------------------------------------
-     響應式無黑邊滿版佈局（1024×600 凱比機台與手機直／橫屏皆保持正確比例不壓縮）
+     無縫全滿版佈局（保留 1024×600 凱比視野尺度，超寬螢幕左右無縫平鋪延伸、永無邊條與斷層）
      -------------------------------------------------------------------------- */
   updateViewportLayout() {
-    const viewW = Math.max(320, this.scale.width);
-    const viewH = Math.max(320, this.scale.height);
-    const isPortrait = viewH > viewW;
+    const viewW = Math.max(320, this.scale.width || 1024);
+    const viewH = Math.max(240, this.scale.height || 600);
 
-    // Portrait phones get a wider horizontal sightline (~760 world px) so gameplay never feels squished!
-    const zoom = isPortrait
-      ? Math.min(viewW / 760, viewH / 980)
-      : Math.min(viewH / 720, viewW / 900);
+    // 精準以 1024×600（world = 1228.8×720）為基準：寬螢幕鎖定垂直 720 並向左右無縫平鋪延伸，
+    // 較窄視窗保證至少 1228.8 水平視野不裁切，且 bgTop 恆為 0、草皮與天空永不斷層！
+    const zoom = Math.min(viewH / 720, viewW / 1228.8);
     this.baseCameraZoom = zoom;
 
     const cam = this.cameras.main;
@@ -3316,17 +3315,15 @@ class MilkdropGameScene extends Phaser.Scene {
     this.worldW = worldW;
     this.worldH = worldH;
 
-    const bgDisplayH = isPortrait ? Math.min(worldH * 0.66, 860) : worldH;
-    const bgTop = isPortrait ? (worldH - bgDisplayH) * 0.44 : 0;
+    const bgDisplayH = worldH;
+    const bgTop = 0;
     const bgTileScale = bgDisplayH / 800;
 
     this.bgTop = bgTop;
     this.bgDisplayH = bgDisplayH;
     this.groundY = bgTop + bgDisplayH * 0.94;
-    this.playerX = isPortrait ? worldW * 0.22 : Math.min(260, worldW * 0.20);
-    // Grounded pasture position on bottom-left lawn, harmoniously framing the centered bottom dock
-    this.titlePlayerX = isPortrait ? worldW * 0.22 : worldW * 0.125;
-    this.titleSleepY = this.groundY - 8;
+    this.playerX = Math.min(260, worldW * 0.20);
+    this.titlePlayerX = worldW * 0.125;
 
     this.skyRect.setPosition(0, 0).setSize(worldW, bgTop + bgDisplayH * 0.65);
     this.dirtRect
@@ -3354,11 +3351,7 @@ class MilkdropGameScene extends Phaser.Scene {
       g.obj.y = this.groundY + 26;
     });
 
-    if (this.state === 'title' && !this.titleEntranceActive) {
-      this.player.x = this.titlePlayerX;
-      this.player.y = this.titleSleepY;
-      this.playerShadow.setPosition(this.player.x, this.titleSleepY - 6);
-    } else if (this.player && this.state !== 'title') {
+    if (this.player && this.state !== 'title') {
       this.player.x = this.playerX;
       if (this.isGrounded) this.player.y = this.groundY;
       this.playerShadow.setPosition(this.player.x, this.groundY - 3);
@@ -3388,17 +3381,7 @@ class MilkdropGameScene extends Phaser.Scene {
   }
 
   updatePlayerVisualState(force = false) {
-    // Title standby screen: cozy sleeping Milkdrop grounded naturally on the left lawn!
     if (this.state === 'title') {
-      const stateKey = 'title_sleep';
-      if (!force && this.currentVisualMode === stateKey) return;
-      this.currentVisualMode = stateKey;
-      this.player.anims.stop();
-      this.player.setAngle(0);
-      this.player.setTexture(
-        this.textures.exists('player_normal_sleep') ? 'player_normal_sleep' : 'player_normal_idle'
-      );
-      this.scaleSpriteToHeight(this.player, 134);
       return;
     }
 
@@ -3598,9 +3581,6 @@ class MilkdropGameScene extends Phaser.Scene {
     this.titleEntranceActive = false;
     this.player.setVisible(false);
     this.playerShadow.setVisible(false);
-    if (this.sleepZzzList) {
-      this.sleepZzzList.forEach((z) => z.obj.setVisible(false));
-    }
   }
 
   returnToTitle() {
@@ -3633,7 +3613,6 @@ class MilkdropGameScene extends Phaser.Scene {
     this.magnetAura.setVisible(false);
     this.magnetAuraOuter.setVisible(false);
     this.shieldRing.setVisible(false);
-    if (this.sleepZzzList) this.sleepZzzList.forEach((z) => z.obj.setVisible(false));
     this.updatePlayerVisualState(true);
 
     UI.showHud();
@@ -3698,18 +3677,23 @@ class MilkdropGameScene extends Phaser.Scene {
     });
   }
 
-  togglePause(forceState) {
+  togglePause(forceState, opts = {}) {
     if (this.state !== 'playing' && this.state !== 'paused') return;
     const nextPaused = typeof forceState === 'boolean' ? forceState : this.state === 'playing';
+    const byPortrait = Boolean(opts && opts.byPortrait);
     if (nextPaused) {
       this.state = 'paused';
+      this.pausedByPortrait = byPortrait;
       this.isDraggingGlide = false;
       this.activeGlidePointerId = null;
       if (this.player.anims) this.player.anims.pause();
-      UI.resetPauseConfirmUI();
-      UI.openModal('modal-pause');
+      if (!byPortrait) {
+        UI.resetPauseConfirmUI();
+        UI.openModal('modal-pause');
+      }
     } else {
       this.state = 'playing';
+      this.pausedByPortrait = false;
       if (this.player.anims) this.player.anims.resume();
       UI.closeModal('modal-pause');
     }
@@ -3906,25 +3890,14 @@ class MilkdropGameScene extends Phaser.Scene {
       this.updateAmbientAtmosphere(rawDt);
     }
 
-    // Title screen sleeping standby motion (center-stage gentle belly breathing + floating Zzz!)
+    // Title screen standby motion (gentle pasture scroll; protagonist is showcased in DOM center stage)
     if (this.state === 'title') {
       if (!prefersReducedMotion()) {
         this.bgCurrent.tilePositionX += 18 * rawDt;
       }
       if (this.player.visible) this.player.setVisible(false);
       if (this.playerShadow.visible) this.playerShadow.setVisible(false);
-      if (this.sleepZzzList) {
-        this.sleepZzzList.forEach((z) => {
-          if (z.obj.visible) z.obj.setVisible(false);
-        });
-      }
       return;
-    }
-
-    if (this.sleepZzzList) {
-      this.sleepZzzList.forEach((z) => {
-        if (z.obj.visible) z.obj.setVisible(false);
-      });
     }
 
     // 0.72s Comedy Collision Reaction (80ms Hit-Stop -> Bouncy Sit-Down + 3 Orbiting Stars -> Game Over)
